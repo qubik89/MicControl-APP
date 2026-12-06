@@ -10,23 +10,23 @@ use tauri::{AppHandle, Manager};
 #[derive(Default)]
 pub struct LocaleState(pub AtomicU8);
 
-const LOCALES: [&str; 6] = ["en", "es-ES", "fr", "it", "de", "nl"];
+const LOCALES: [&str; 7] = ["en", "es-ES", "fr", "it", "de", "nl", "ru"];
 
-/// English source → [es-ES, fr, it, de, nl].
-const TRAY: &[(&str, [&str; 5])] = &[
-    ("Open DJI Mic Control", ["Abrir DJI Mic Control", "Ouvrir DJI Mic Control", "Apri DJI Mic Control", "DJI Mic Control öffnen", "DJI Mic Control openen"]),
-    ("Start at login (hidden)", ["Abrir al iniciar sesión (oculta)", "Lancer à l'ouverture de session (masqué)", "Avvia al login (nascosta)", "Bei Anmeldung starten (ausgeblendet)", "Starten bij inloggen (verborgen)"]),
-    ("Quit", ["Salir", "Quitter", "Esci", "Beenden", "Stoppen"]),
-    ("Buy Me a Coffee…", ["Invítame a un café…", "Offrez-moi un café…", "Offrimi un caffè…", "Spendier mir einen Kaffee…", "Trakteer me op een koffie…"]),
-    ("Mic LEDs: On  →  Off", ["LED: activados  →  desactivados", "LED : activées  →  désactivées", "LED: accesi  →  spenti", "Mikrofon-LEDs: Ein  →  Aus", "Microfoon-leds: aan  →  uit"]),
-    ("Mic LEDs: Off  →  On", ["LED: desactivados  →  activados", "LED : désactivées  →  activées", "LED: spenti  →  accesi", "Mikrofon-LEDs: Aus  →  Ein", "Microfoon-leds: uit  →  aan"]),
-    ("Toggle Mic LEDs", ["Activar/desactivar LED", "Activer/désactiver les LED", "Attiva/disattiva LED", "Mikrofon-LEDs umschalten", "Microfoon-leds schakelen"]),
-    ("Noise Cancel: Strong  →  Basic", ["Cancelación de ruido: fuerte  →  básica", "Réduction de bruit : forte  →  basique", "Cancellazione rumore: forte  →  base", "Rauschunterdrückung: Stark  →  Basis", "Ruisonderdrukking: sterk  →  basis"]),
-    ("Noise Cancel: Basic  →  Strong", ["Cancelación de ruido: básica  →  fuerte", "Réduction de bruit : basique  →  forte", "Cancellazione rumore: base  →  forte", "Rauschunterdrückung: Basis  →  Stark", "Ruisonderdrukking: basis  →  sterk"]),
-    ("Toggle NC Mode (Basic / Strong)", ["Cambiar modo de cancelación (básica / fuerte)", "Changer le mode de réduction (basique / forte)", "Cambia modalità (base / forte)", "RU-Modus umschalten (Basis / Stark)", "Ruisonderdrukkingsmodus wisselen (basis / sterk)"]),
-    ("Noise Cancelling: On  →  Off", ["Cancelación de ruido: activada  →  desactivada", "Réduction de bruit : activée  →  désactivée", "Cancellazione rumore: attiva  →  disattiva", "Rauschunterdrückung: Ein  →  Aus", "Ruisonderdrukking: aan  →  uit"]),
-    ("Noise Cancelling: Off  →  On", ["Cancelación de ruido: desactivada  →  activada", "Réduction de bruit : désactivée  →  activée", "Cancellazione rumore: disattiva  →  attiva", "Rauschunterdrückung: Aus  →  Ein", "Ruisonderdrukking: uit  →  aan"]),
-    ("Toggle Noise Cancelling", ["Activar/desactivar cancelación de ruido", "Activer/désactiver la réduction de bruit", "Attiva/disattiva cancellazione rumore", "Rauschunterdrückung umschalten", "Ruisonderdrukking schakelen"]),
+/// English source → [es-ES, fr, it, de, nl, ru].
+const TRAY: &[(&str, [&str; 6])] = &[
+    ("Open DJI Mic Control", ["Abrir DJI Mic Control", "Ouvrir DJI Mic Control", "Apri DJI Mic Control", "DJI Mic Control öffnen", "DJI Mic Control openen", "Открыть DJI Mic Control"]),
+    ("Start at login (hidden)", ["Abrir al iniciar sesión (oculta)", "Lancer à l'ouverture de session (masqué)", "Avvia al login (nascosta)", "Bei Anmeldung starten (ausgeblendet)", "Starten bij inloggen (verborgen)", "Запускать при входе (свёрнуто)"]),
+    ("Quit", ["Salir", "Quitter", "Esci", "Beenden", "Stoppen", "Выход"]),
+    ("Buy Me a Coffee…", ["Invítame a un café…", "Offrez-moi un café…", "Offrimi un caffè…", "Spendier mir einen Kaffee…", "Trakteer me op een koffie…", "Угостить кофе…"]),
+    ("Mic LEDs: On  →  Off", ["LED: activados  →  desactivados", "LED : activées  →  désactivées", "LED: accesi  →  spenti", "Mikrofon-LEDs: Ein  →  Aus", "Microfoon-leds: aan  →  uit", "Индикаторы TX: вкл  →  выкл"]),
+    ("Mic LEDs: Off  →  On", ["LED: desactivados  →  activados", "LED : désactivées  →  activées", "LED: spenti  →  accesi", "Mikrofon-LEDs: Aus  →  Ein", "Microfoon-leds: uit  →  aan", "Индикаторы TX: выкл  →  вкл"]),
+    ("Toggle Mic LEDs", ["Activar/desactivar LED", "Activer/désactiver les LED", "Attiva/disattiva LED", "Mikrofon-LEDs umschalten", "Microfoon-leds schakelen", "Переключить индикаторы TX"]),
+    ("Noise Cancel: Strong  →  Basic", ["Cancelación de ruido: fuerte  →  básica", "Réduction de bruit : forte  →  basique", "Cancellazione rumore: forte  →  base", "Rauschunterdrückung: Stark  →  Basis", "Ruisonderdrukking: sterk  →  basis", "Шумоподавление: сильное  →  базовое"]),
+    ("Noise Cancel: Basic  →  Strong", ["Cancelación de ruido: básica  →  fuerte", "Réduction de bruit : basique  →  forte", "Cancellazione rumore: base  →  forte", "Rauschunterdrückung: Basis  →  Stark", "Ruisonderdrukking: basis  →  sterk", "Шумоподавление: базовое  →  сильное"]),
+    ("Toggle NC Mode (Basic / Strong)", ["Cambiar modo de cancelación (básica / fuerte)", "Changer le mode de réduction (basique / forte)", "Cambia modalità (base / forte)", "RU-Modus umschalten (Basis / Stark)", "Ruisonderdrukkingsmodus wisselen (basis / sterk)", "Режим шумоподавления (базовое / сильное)"]),
+    ("Noise Cancelling: On  →  Off", ["Cancelación de ruido: activada  →  desactivada", "Réduction de bruit : activée  →  désactivée", "Cancellazione rumore: attiva  →  disattiva", "Rauschunterdrückung: Ein  →  Aus", "Ruisonderdrukking: aan  →  uit", "Шумоподавление: вкл  →  выкл"]),
+    ("Noise Cancelling: Off  →  On", ["Cancelación de ruido: desactivada  →  activada", "Réduction de bruit : désactivée  →  activée", "Cancellazione rumore: disattiva  →  attiva", "Rauschunterdrückung: Aus  →  Ein", "Ruisonderdrukking: uit  →  aan", "Шумоподавление: выкл  →  вкл"]),
+    ("Toggle Noise Cancelling", ["Activar/desactivar cancelación de ruido", "Activer/désactiver la réduction de bruit", "Attiva/disattiva cancellazione rumore", "Rauschunterdrückung umschalten", "Ruisonderdrukking schakelen", "Переключить шумоподавление"]),
 ];
 
 fn index(app: &AppHandle) -> usize {
@@ -70,35 +70,35 @@ pub fn set_locale(app: AppHandle, locale: String) -> Result<(), String> {
 fn macos_menu(app: &AppHandle, i: usize) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, MenuItem, MenuItemKind};
 
-    /// English → [es-ES, fr, it, de, nl].
-    const LABELS: &[(&str, [&str; 5])] = &[
-        ("File", ["Archivo", "Fichier", "Archivio", "Ablage", "Archief"]),
-        ("Edit", ["Edición", "Édition", "Modifica", "Bearbeiten", "Wijzig"]),
-        ("View", ["Visualización", "Présentation", "Vista", "Darstellung", "Weergave"]),
-        ("Window", ["Ventana", "Fenêtre", "Finestra", "Fenster", "Venster"]),
-        ("Help", ["Ayuda", "Aide", "Aiuto", "Hilfe", "Help"]),
-        ("Services", ["Servicios", "Services", "Servizi", "Dienste", "Voorzieningen"]),
-        ("Undo", ["Deshacer", "Annuler", "Annulla", "Widerrufen", "Herstel"]),
-        ("Redo", ["Rehacer", "Rétablir", "Ripeti", "Wiederholen", "Opnieuw"]),
-        ("Cut", ["Cortar", "Couper", "Taglia", "Ausschneiden", "Knip"]),
-        ("Copy", ["Copiar", "Copier", "Copia", "Kopieren", "Kopieer"]),
-        ("Paste", ["Pegar", "Coller", "Incolla", "Einsetzen", "Plak"]),
-        ("Select All", ["Seleccionar todo", "Tout sélectionner", "Seleziona tutto", "Alles auswählen", "Selecteer alles"]),
-        ("Minimize", ["Minimizar", "Réduire", "Riduci a icona", "Im Dock ablegen", "Minimaliseer"]),
-        ("Zoom", ["Zoom", "Zoom", "Zoom", "Zoomen", "Zoom"]),
-        ("Maximize", ["Zoom", "Zoom", "Zoom", "Zoomen", "Zoom"]),
-        ("Close", ["Cerrar ventana", "Fermer la fenêtre", "Chiudi finestra", "Fenster schließen", "Sluit venster"]),
-        ("Close Window", ["Cerrar ventana", "Fermer la fenêtre", "Chiudi finestra", "Fenster schließen", "Sluit venster"]),
-        ("Enter Full Screen", ["Pantalla completa", "Plein écran", "Schermo intero", "Vollbild", "Schermvullende weergave"]),
-        ("Toggle Fullscreen", ["Pantalla completa", "Plein écran", "Schermo intero", "Vollbild", "Schermvullende weergave"]),
-        ("Hide Others", ["Ocultar otros", "Masquer les autres", "Nascondi altre", "Andere ausblenden", "Verberg andere"]),
-        ("Show All", ["Mostrar todo", "Tout afficher", "Mostra tutte", "Alle einblenden", "Toon alles"]),
+    /// English → [es-ES, fr, it, de, nl, ru].
+    const LABELS: &[(&str, [&str; 6])] = &[
+        ("File", ["Archivo", "Fichier", "Archivio", "Ablage", "Archief", "Файл"]),
+        ("Edit", ["Edición", "Édition", "Modifica", "Bearbeiten", "Wijzig", "Правка"]),
+        ("View", ["Visualización", "Présentation", "Vista", "Darstellung", "Weergave", "Вид"]),
+        ("Window", ["Ventana", "Fenêtre", "Finestra", "Fenster", "Venster", "Окно"]),
+        ("Help", ["Ayuda", "Aide", "Aiuto", "Hilfe", "Help", "Справка"]),
+        ("Services", ["Servicios", "Services", "Servizi", "Dienste", "Voorzieningen", "Службы"]),
+        ("Undo", ["Deshacer", "Annuler", "Annulla", "Widerrufen", "Herstel", "Отменить"]),
+        ("Redo", ["Rehacer", "Rétablir", "Ripeti", "Wiederholen", "Opnieuw", "Повторить"]),
+        ("Cut", ["Cortar", "Couper", "Taglia", "Ausschneiden", "Knip", "Вырезать"]),
+        ("Copy", ["Copiar", "Copier", "Copia", "Kopieren", "Kopieer", "Скопировать"]),
+        ("Paste", ["Pegar", "Coller", "Incolla", "Einsetzen", "Plak", "Вставить"]),
+        ("Select All", ["Seleccionar todo", "Tout sélectionner", "Seleziona tutto", "Alles auswählen", "Selecteer alles", "Выбрать всё"]),
+        ("Minimize", ["Minimizar", "Réduire", "Riduci a icona", "Im Dock ablegen", "Minimaliseer", "Свернуть"]),
+        ("Zoom", ["Zoom", "Zoom", "Zoom", "Zoomen", "Zoom", "Изменить масштаб"]),
+        ("Maximize", ["Zoom", "Zoom", "Zoom", "Zoomen", "Zoom", "Изменить масштаб"]),
+        ("Close", ["Cerrar ventana", "Fermer la fenêtre", "Chiudi finestra", "Fenster schließen", "Sluit venster", "Закрыть окно"]),
+        ("Close Window", ["Cerrar ventana", "Fermer la fenêtre", "Chiudi finestra", "Fenster schließen", "Sluit venster", "Закрыть окно"]),
+        ("Enter Full Screen", ["Pantalla completa", "Plein écran", "Schermo intero", "Vollbild", "Schermvullende weergave", "На весь экран"]),
+        ("Toggle Fullscreen", ["Pantalla completa", "Plein écran", "Schermo intero", "Vollbild", "Schermvullende weergave", "На весь экран"]),
+        ("Hide Others", ["Ocultar otros", "Masquer les autres", "Nascondi altre", "Andere ausblenden", "Verberg andere", "Скрыть остальные"]),
+        ("Show All", ["Mostrar todo", "Tout afficher", "Mostra tutte", "Alle einblenden", "Toon alles", "Показать все"]),
     ];
-    /// "About/Hide/Quit {app}" patterns → [es-ES, fr, it, de, nl].
-    const NAMED: &[(&str, [&str; 5])] = &[
-        ("About ", ["Acerca de {}", "À propos de {}", "Informazioni su {}", "Über {}", "Over {}"]),
-        ("Hide ", ["Ocultar {}", "Masquer {}", "Nascondi {}", "{} ausblenden", "Verberg {}"]),
-        ("Quit ", ["Salir de {}", "Quitter {}", "Esci da {}", "{} beenden", "Stop {}"]),
+    /// "About/Hide/Quit {app}" patterns → [es-ES, fr, it, de, nl, ru].
+    const NAMED: &[(&str, [&str; 6])] = &[
+        ("About ", ["Acerca de {}", "À propos de {}", "Informazioni su {}", "Über {}", "Over {}", "О программе {}"]),
+        ("Hide ", ["Ocultar {}", "Masquer {}", "Nascondi {}", "{} ausblenden", "Verberg {}", "Скрыть {}"]),
+        ("Quit ", ["Salir de {}", "Quitter {}", "Esci da {}", "{} beenden", "Stop {}", "Завершить {}"]),
     ];
 
     let label = |text: &str| -> String {

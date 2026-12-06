@@ -116,8 +116,8 @@ then plug the receiver into the phone's USB-C port. See [Android](#android).
   computer's Wi-Fi is taken while connected (a cable connection keeps
   working).
 - **Dark and light themes**, following the system by default.
-- **Languages**: English, Español (España), Français, Italiano, Deutsch and
-  Nederlands. The app starts in the system language and can be changed from
+- **Languages**: English, Español (España), Français, Italiano, Deutsch,
+  Nederlands and Русский. The app starts in the system language and can be changed from
   the globe button; the tray and macOS menus follow it.
 - **Menu bar / tray** shortcuts for LEDs and noise cancelling, with a
   low-battery warning.
