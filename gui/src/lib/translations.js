@@ -10,6 +10,7 @@ export const LOCALES = [
   { code: "it", name: "Italiano" },
   { code: "de", name: "Deutsch" },
   { code: "nl", name: "Nederlands" },
+  { code: "ru", name: "Русский" },
 ];
 
 /** Map any BCP-47 tag (e.g. from `navigator.language`) to a supported locale. */
@@ -17,7 +18,7 @@ export function normalizeLocale(value) {
   if (!value) return null;
   const v = String(value).toLowerCase();
   if (v.startsWith("es")) return "es-ES";
-  for (const code of ["fr", "it", "de", "nl", "en"]) {
+  for (const code of ["fr", "it", "de", "nl", "ru", "en"]) {
     if (v === code || v.startsWith(code + "-")) return code;
   }
   return null;
@@ -1927,7 +1928,412 @@ Object.assign(nl, {
   "Microphone not detected? Get a diagnostic report": "Microfoon niet herkend? Vraag een diagnoserapport op",
 });
 
-export const DICTIONARIES = { en: {}, "es-ES": es, fr, it, de, nl };
+const ru = {
+  // Window & layout
+  "Toggle devices": "Показать или скрыть устройства",
+  Minimize: "Свернуть",
+  Restore: "Восстановить",
+  Maximize: "Развернуть",
+  Close: "Закрыть",
+  Language: "Язык",
+  // Ko-fi reminder
+  "Buy me a coffee": "Угостить кофе",
+  "This app is free and will stay free. If it saves you a take, you can buy me a coffee.":
+    "Приложение бесплатно и останется таким. Если оно спасло ваш дубль, вы можете угостить меня кофе.",
+  Later: "Позже",
+  "Don't show again": "Больше не показывать",
+  "A microphone is connected but not accessible — click to fix USB permissions.":
+    "Микрофон подключён, но нет доступа — нажмите, чтобы настроить права USB.",
+  "Permission needed": "Нужны права доступа",
+  "A supported microphone is connected but can't be accessed.":
+    "Поддерживаемый микрофон подключён, но к нему нет доступа.",
+  "Show setup instructions": "Показать инструкцию",
+  "No device selected": "Устройство не выбрано",
+  "Choose a device from the sidebar.": "Выберите устройство на боковой панели.",
+  "No microphone connected": "Микрофон не подключён",
+  "Connect a supported DJI microphone over USB to get started.":
+    "Подключите поддерживаемый микрофон DJI по USB, чтобы начать.",
+  Devices: "Устройства",
+  "No devices": "Нет устройств",
+  Connected: "Подключён",
+  "Connecting…": "Подключение…",
+  "No signal": "Нет сигнала",
+  Unknown: "Неизвестно",
+  Receiver: "Приёмник",
+  Serial: "Серийный номер",
+  Firmware: "Прошивка",
+  Environment: "Окружение",
+  Indoors: "В помещении",
+  Outdoors: "На улице",
+  "No data": "Нет данных",
+  Protocol: "Протокол",
+  Gain: "Усиление",
+  Level: "Уровень",
+  "Recording left": "Осталось записи",
+  Disconnected: "Отключён",
+  Settings: "Настройки",
+  "Settings layout": "Вид настроек",
+  Compact: "Компактный",
+  List: "Список",
+  Mode: "Режим",
+  // USB help (Linux)
+  "Enable USB access": "Включить доступ по USB",
+  "A microphone is connected but this app can't access it. On Linux, USB devices need a udev rule granting your user permission.":
+    "Микрофон подключён, но у приложения нет к нему доступа. В Linux для USB-устройств нужно правило udev с правами для вашего пользователя.",
+  Copied: "Скопировано",
+  "Copy rule": "Копировать правило",
+  "The Linux .deb and .rpm packages install this rule for you.":
+    "Пакеты .deb и .rpm для Linux устанавливают это правило автоматически.",
+  // Battery
+  "Fully Charged": "полный заряд",
+  Good: "хороший",
+  Low: "низкий",
+  "Very Low": "очень низкий",
+  Critical: "критический",
+  ", charging": ", заряжается",
+  "Battery: {label}{charging}. About {pct}% (level {level} of 7). The microphone only reports seven levels, so the percentage is an estimate.":
+    "Батарея: {label}{charging}. Примерно {pct}% (уровень {level} из 7). Микрофон передаёт только семь уровней заряда, поэтому проценты приблизительны.",
+  // Lock reasons
+  "Requires protocol v2, please update your firmware": "Требуется протокол v2 — обновите прошивку",
+  'Turn on "{name}" first': "Сначала включите «{name}»",
+  "Turn on Noise Cancel using the button on the transmitter":
+    "Включите шумоподавление кнопкой на передатчике",
+  'Switch "{name}" to Mono first': "Сначала переключите «{name}» в Моно",
+  "Turn off {name} first": "Сначала выключите «{name}»",
+  // Setting groups
+  Audio: "Аудио",
+  "Power & Startup": "Питание и запуск",
+  Device: "Устройство",
+  Transmitter: "Передатчик",
+  "Internal Recording": "Встроенная запись",
+  // Setting labels
+  "Noise Cancel": "Шумоподавление",
+  "Noise Cancelling": "Шумоподавление",
+  "Toggle via TX power button": "Переключать кнопкой питания TX",
+  "Low Cut": "Фильтр НЧ",
+  "Audio Channels": "Аудиоканалы",
+  Channels: "Каналы",
+  "Safety Track": "Резервная дорожка",
+  "Clipping Control": "Защита от перегрузки",
+  "Auto Off RX (15 min)": "Автовыключение RX (15 мин)",
+  "Auto Off TX (15 min)": "Автовыключение TX (15 мин)",
+  "RX On/Off follows Camera": "Питание RX вместе с камерой",
+  "Plug-Free Ext. Speaker": "Динамик без отключения RX",
+  "Mic LEDs": "Индикаторы микрофонов",
+  "Voice Tone": "Тон голоса",
+  "RX Gain": "Усиление RX",
+  "Lossless Audio": "Звук без потерь",
+  "Monitoring Gain": "Громкость мониторинга",
+  "Loudness Balance": "Выравнивание громкости",
+  "TX Vibration": "Вибрация TX",
+  "32-bit Float": "32-бит float",
+  "Loop Recording": "Циклическая запись",
+  "Record on Power-On": "Запись при включении",
+  "Low-Battery Auto Record": "Автозапись при низком заряде",
+  "Record via TX Button": "Запись кнопкой TX",
+  Mute: "Без звука",
+  Recording: "Запись",
+  // Options
+  Off: "Выкл",
+  On: "Вкл",
+  Basic: "Базовый",
+  Strong: "Сильный",
+  Mono: "Моно",
+  Stereo: "Стерео",
+  Standard: "Стандартный",
+  Rich: "Насыщенный",
+  Bright: "Яркий",
+  Stopped: "Остановлена",
+  // Notes
+  "Changing this reboots the receiver.": "Изменение этого параметра перезагрузит приёмник.",
+  "Switching to or from 4CH reconnects the receiver's USB audio.":
+    "Переключение в 4CH или обратно переподключит USB-аудио приёмника.",
+  // Toolbar, scenes & quick actions
+  "Toggle theme": "Переключить тему",
+  "Mute all": "Выключить звук везде",
+  "Unmute all": "Включить звук везде",
+  "Record all": "Запись на всех",
+  "Stop all": "Остановить всё",
+  Muted: "Без звука",
+  Record: "Запись",
+  REC: "ЗАП",
+  "Output gain · dB": "Усиление выхода · дБ",
+  Headphones: "Наушники",
+  Lossless: "Без потерь",
+  "Voice tone": "Тон голоса",
+  "Input gain": "Усиление входа",
+  "{h} h left": "Осталось {h} ч",
+  Scene: "Сцена",
+  Interview: "Интервью",
+  Outdoor: "Улица",
+  Vlog: "Влог",
+  Podcast: "Подкаст",
+  "Stereo split, gentle noise reduction, rich tone": "Стерео, мягкое шумоподавление, насыщенный тон",
+  "Strong noise reduction, low cut, bright tone": "Сильное шумоподавление, фильтр НЧ, яркий тон",
+  "Mono mix, even loudness, standard tone": "Моно, выравнивание громкости, стандартный тон",
+  "Stereo, lossless, 32-bit float backup": "Стерео, без потерь, резервная запись 32-бит float",
+  "Noise cancelling": "Шумоподавление",
+  "Power & startup": "Питание и запуск",
+  "Internal recording": "Встроенная запись",
+  "CLIPPING — LOWER INPUT GAIN": "ПЕРЕГРУЗКА — УБАВЬТЕ УСИЛЕНИЕ ВХОДА",
+  MUTED: "ЗВУК ВЫКЛ",
+  "Connect another receiver over USB to add it here.":
+    "Подключите ещё один приёмник по USB, чтобы добавить его сюда.",
+  "Receiver USB audio is reconnecting…": "USB-аудио приёмника переподключается…",
+  "Receiver is rebooting to apply the change…": "Приёмник перезагружается для применения настройки…",
+  "Internal recording started on all transmitters": "Встроенная запись запущена на всех передатчиках",
+  "{scene} scene applied · 1 change": "Сцена «{scene}» применена · 1 изменение",
+  "{scene} scene applied · {n} changes": "Сцена «{scene}» применена · изменений: {n}",
+  "{scene} is already active": "Сцена «{scene}» уже активна",
+  "Power button toggles NC": "Кнопка питания переключает ШП",
+  "Low cut": "Фильтр НЧ",
+  "Clipping control": "Защита от перегрузки",
+  "Loudness balance": "Выравнивание громкости",
+  "Safety track": "Резервная дорожка",
+  "Auto-off receiver": "Автовыключение приёмника",
+  "Auto-off transmitters": "Автовыключение передатчиков",
+  "Follow camera power": "Питание вместе с камерой",
+  "Plug-free ext. speaker": "Динамик без отключения RX",
+  "TX vibration": "Вибрация TX",
+  "32-bit float": "32-бит float",
+  "Loop recording": "Циклическая запись",
+  "Record on power-on": "Запись при включении",
+  "Low-battery auto record": "Автозапись при низком заряде",
+  "Record via TX button": "Запись кнопкой TX",
+  "Auto recording": "Автозапись",
+  "Dual-file recording": "Запись в два файла",
+  "On power-on": "При включении",
+  "With receiver": "С приёмником",
+  "Use the O/L/H switch on the receiver to change noise cancelling.":
+    "Используйте переключатель O/L/H на приёмнике, чтобы изменить шумоподавление.",
+  // Recordings & import
+  Recordings: "Записи",
+  "Internal recordings on the transmitters connected over USB.":
+    "Встроенные записи на передатчиках, подключённых по USB.",
+  "Import to": "Импортировать в",
+  "Choose a folder": "Выбрать папку",
+  "Change…": "Изменить…",
+  "Open folder": "Открыть папку",
+  "No transmitters connected": "Передатчики не подключены",
+  "Put the transmitters in the charging case and connect the case to this computer with a USB-C cable. Each transmitter shows up as a drive.":
+    "Положите передатчики в зарядный кейс и подключите кейс к компьютеру кабелем USB-C. Каждый передатчик появится как диск.",
+  "1 recording": "1 запись",
+  "{n} recordings": "Записей: {n}",
+  Eject: "Извлечь",
+  "{tx} ejected. You can unplug it.": "{tx} извлечён. Можно отключать.",
+  Undated: "Без даты",
+  "{bits}-bit": "{bits} бит",
+  "{bits}-bit float": "{bits}-бит float",
+  Processed: "Обработанная",
+  Original: "Исходная",
+  Both: "Обе",
+  "Files to import": "Файлы для импорта",
+  New: "Новые",
+  Imported: "Импортировано",
+  "Select all": "Выбрать все",
+  "Select none": "Снять выделение",
+  "Select new": "Выбрать новые",
+  "Copying {file} · {i} of {n}": "Копирование {file} · {i} из {n}",
+  "Preparing…": "Подготовка…",
+  Cancel: "Отмена",
+  "Import cancelled": "Импорт отменён",
+  "{n} failed": "Ошибок: {n}",
+  "1 file imported": "Импортирован 1 файл",
+  "{n} files imported": "Импортировано файлов: {n}",
+  "Delete 1 imported file from the transmitters": "Удалить 1 импортированный файл с передатчиков",
+  "Delete {n} imported files from the transmitters": "Удалить импортированные файлы ({n}) с передатчиков",
+  "Click again to delete. This can't be undone.": "Нажмите ещё раз для удаления. Это действие нельзя отменить.",
+  "1 file deleted from the transmitters": "С передатчиков удалён 1 файл",
+  "{n} files deleted from the transmitters": "С передатчиков удалено файлов: {n}",
+  "Nothing new to import": "Нет новых файлов для импорта",
+  "Import 1 recording": "Импортировать 1 запись",
+  "Import {n} recordings": "Импортировать записи ({n})",
+  "1 new recording on the transmitters": "На передатчиках 1 новая запись",
+  "{n} new recordings on the transmitters": "Новых записей на передатчиках: {n}",
+  // Wireless wizard
+  Link: "Связь",
+  Confirm: "Подтвердить",
+  "Wi-Fi": "Wi-Fi",
+  Download: "Скачать",
+  Steps: "Шаги",
+  "Hold 2 s": "Держите 2 с",
+  "Press once": "Нажмите 1 раз",
+  "Download without the case": "Скачать без кейса",
+  "Your computer pairs with the transmitter over Bluetooth, joins its own Wi-Fi for a moment and copies the recordings. It takes about a minute to connect.":
+    "Компьютер подключается к передатчику по Bluetooth, ненадолго присоединяется к его Wi-Fi и копирует записи. Подключение занимает около минуты.",
+  "Bluetooth and Wi-Fi on": "Bluetooth и Wi-Fi включены",
+  "Your Wi-Fi comes back on its own when you're done; a cable connection keeps working":
+    "Ваш Wi-Fi восстановится сам после завершения; проводная сеть продолжит работать",
+  "About 4 MB/s: a 30-minute take in about a minute": "Около 4 МБ/с: 30-минутный дубль примерно за минуту",
+  "Take one transmitter out of the case. It switches on by itself.":
+    "Достаньте один передатчик из кейса — он включится сам.",
+  Start: "Начать",
+  "Couldn't connect": "Не удалось подключиться",
+  "Try again": "Попробовать снова",
+  "Hold the link button for 2 seconds": "Удерживайте кнопку связи 2 секунды",
+  "It's the lower button on the side, the one with the chain icon. The transmitter must be out of the case and on.":
+    "Это нижняя кнопка сбоку со значком цепи. Передатчик должен быть вне кейса и включён.",
+  "It wasn't confirmed in time. Hold the link button for 2 seconds again.":
+    "Подтверждение не успело пройти. Снова удерживайте кнопку связи 2 секунды.",
+  "Found {name}": "Найден {name}",
+  "Looking for the transmitter…": "Поиск передатчика…",
+  "It buzzes twice: press the link button once": "Двойная вибрация: нажмите кнопку связи один раз",
+  "A short press confirms that this computer may connect.":
+    "Короткое нажатие подтверждает подключение этого компьютера.",
+  "Waiting for your press…": "Ожидание нажатия…",
+  "Connecting over Wi-Fi": "Подключение по Wi-Fi",
+  "You can put the transmitter down. Keep it near the computer.":
+    "Передатчик можно положить. Держите его рядом с компьютером.",
+  Paired: "Сопряжён",
+  "Transmitter Wi-Fi on": "Wi-Fi передатчика включён",
+  "Joined {ssid}": "Подключено к {ssid}",
+  "Joining its Wi-Fi": "Подключение к его Wi-Fi",
+  "Reading the recordings": "Чтение списка записей",
+  "Bluetooth is off. Turn it on and try again.": "Bluetooth выключен. Включите его и попробуйте снова.",
+  "This computer has no Bluetooth adapter.": "На этом компьютере нет Bluetooth-адаптера.",
+  "The transmitter refused the connection. Try again and press the link button once when it buzzes.":
+    "Передатчик отклонил подключение. Попробуйте снова и нажмите кнопку связи один раз при вибрации.",
+  "Couldn't join the transmitter's Wi-Fi: {detail}": "Не удалось подключиться к Wi-Fi передатчика: {detail}",
+  "Bluetooth error: {detail}. On a Mac, check that DJI Mic Control is allowed in System Settings › Privacy & Security › Bluetooth.":
+    "Ошибка Bluetooth: {detail}. На Mac проверьте разрешение для DJI Mic Control в «Системные настройки › Конфиденциальность и безопасность › Bluetooth».",
+  "Disconnected. Your Wi-Fi is back to its usual network.":
+    "Отключено. Wi-Fi вернулся к вашей обычной сети.",
+  "Internal recordings on the transmitters, over USB or over the air.":
+    "Встроенные записи на передатчиках — по USB или по воздуху.",
+  "Without the case": "Без кейса",
+  "No case at hand? Download without cables": "Нет кейса под рукой? Скачайте без проводов",
+  "Over Bluetooth and the transmitter's own Wi-Fi. A guided walkthrough shows each step.":
+    "Через Bluetooth и собственный Wi-Fi передатчика. Пошаговая подсказка проведёт через процесс.",
+  Disconnect: "Отключить",
+  "Joining {ssid}": "Подключение к {ssid}",
+  Find: "Поиск",
+  Ready: "Готово",
+  "Connect the receiver without a cable": "Подключить приёмник без кабеля",
+  "Your computer pairs with the receiver over Bluetooth and then controls it through the receiver's own Wi-Fi: settings, levels and batteries, as over USB.":
+    "Компьютер подключается к приёмнику по Bluetooth, а затем управляет им через его Wi-Fi: настройки, уровни и заряд, как по USB.",
+  "While connected, this computer has no Internet over Wi-Fi; a cable connection keeps working":
+    "Пока соединение активно, на компьютере нет интернета по Wi-Fi; проводная сеть продолжает работать",
+  "It stays connected until you disconnect it or switch the receiver off":
+    "Соединение сохраняется, пока вы не отключите его или не выключите приёмник",
+  "Switch the receiver on and unplug it from USB and from your phone.":
+    "Включите приёмник и отсоедините его от USB и телефона.",
+  "Looking for the receiver": "Поиск приёмника",
+  "Keep it on and close by. If it doesn't show up, close DJI Mimo on your phone or unplug the receiver from USB.":
+    "Держите его включённым поблизости. Если он не появляется, закройте DJI Mimo на телефоне или отсоедините приёмник от USB.",
+  "It wasn't accepted in time. Trying again…": "Запрос не был подтверждён вовремя. Повторная попытка…",
+  "Looking for the receiver…": "Поиск приёмника…",
+  "Accept on the receiver's screen": "Подтвердите на экране приёмника",
+  "The receiver asks whether this computer may connect. Tap to accept.":
+    "Приёмник спрашивает разрешение на подключение этого компьютера. Нажмите для подтверждения.",
+  "Waiting for you to accept…": "Ожидание подтверждения…",
+  "Keep the receiver near the computer.": "Держите приёмник рядом с компьютером.",
+  "Receiver Wi-Fi on": "Wi-Fi приёмника включён",
+  "Opening the control session": "Открытие сессии управления",
+  "The receiver refused the connection. Try again and accept on its screen.":
+    "Приёмник отклонил подключение. Попробуйте снова и подтвердите на его экране.",
+  "Couldn't join the receiver's Wi-Fi: {detail}": "Не удалось подключиться к Wi-Fi приёмника: {detail}",
+  "The Wi-Fi is already in use by another wireless connection. Disconnect it first.":
+    "Wi-Fi уже занят другим беспроводным подключением. Сначала отключите его.",
+  "Receiver connected without a cable": "Приёмник подключён без кабеля",
+  "Connected without a cable, over the receiver's Wi-Fi. This computer has no Internet over Wi-Fi meanwhile.":
+    "Подключено без кабеля через Wi-Fi приёмника. Интернета по Wi-Fi на компьютере в это время нет.",
+  "Connect a DJI Mic 3 without a cable": "Подключить DJI Mic 3 без кабеля",
+  "Swipe down": "Смахните вниз",
+  "Switch the receiver on and unplug it from USB.": "Включите приёмник и отсоедините его от USB.",
+  "Swipe down from the top of the receiver's home screen to open the control menu. If it doesn't show up here, close DJI Mimo on your phone.":
+    "Смахните вниз от верхнего края главного экрана приёмника, чтобы открыть меню управления. Если он не появляется, закройте DJI Mimo на телефоне.",
+  "The receiver shows a verification code. Check that it matches and tap to accept.":
+    "На приёмнике появится код подтверждения. Проверьте совпадение и нажмите для принятия.",
+  "Verification code": "Код подтверждения",
+  "The receiver doesn't show up?": "Приёмник не появляется?",
+  "The transmitter doesn't show up?": "Передатчик не появляется?",
+  "Close DJI Mimo on your phone and bring the receiver close to the computer.":
+    "Закройте DJI Mimo на телефоне и поднесите приёмник ближе к компьютеру.",
+  "Take it out of the case: inside the case it doesn't advertise.":
+    "Достаньте его из кейса: внутри кейса он не виден по Bluetooth.",
+  "If it's connected to a phone or a camera over Bluetooth, disconnect it there first.":
+    "Если он подключён к телефону или камере по Bluetooth, сначала отключите его там.",
+  "Hold the link button for 2 seconds again; it only advertises for a short while.":
+    "Снова удерживайте кнопку связи 2 секунды — режим поиска активен недолго.",
+  "Your computer pairs with the receiver over Bluetooth and then controls it through the receiver's own Wi-Fi.":
+    "Компьютер подключается к приёмнику по Bluetooth, а затем управляет им через его Wi-Fi.",
+  "In this mode the receiver disconnects the transmitters: use it to change the receiver's settings, not to record or watch levels":
+    "В этом режиме приёмник отключает передатчики: используйте его для настройки приёмника, а не для записи или контроля уровней",
+  "Connected without a cable, over the receiver's Wi-Fi. The transmitters stay disconnected in this mode, and this computer has no Internet over Wi-Fi meanwhile.":
+    "Подключено без кабеля через Wi-Fi приёмника. Передатчики в этом режиме отключены, а интернета по Wi-Fi на компьютере временно нет.",
+  "Connect to App": "Подключить к приложению",
+  "Put the receiver in app connection mode": "Переведите приёмник в режим подключения к приложению",
+  "Swipe down on the receiver's home screen to open the control menu.":
+    "Смахните вниз на главном экране приёмника, чтобы открыть меню управления.",
+  "Take the transmitter out of the case.": "Достаньте передатчик из кейса.",
+  "Hold the link button (the lower one, with the chain icon) for 2 seconds, until the light blinks blue and green.":
+    "Удерживайте кнопку связи (нижнюю, со значком цепи) 2 секунды, пока индикатор не начнёт мигать синим и зелёным.",
+  "When it buzzes twice, press the link button once.":
+    "После двойной вибрации нажмите кнопку связи один раз.",
+  "After tapping «{label}», the receiver's screen should be waiting for the app.":
+    "После нажатия «{label}» экран приёмника должен перейти в ожидание приложения.",
+  "If it was already connected to an app (DJI Mimo or this one), leave that screen or switch the receiver off and on, then tap «{label}» again.":
+    "Если он уже был подключён к приложению (DJI Mimo или этому), выйдите с того экрана или перезапустите приёмник, затем снова нажмите «{label}».",
+  "Tap «App»": "Нажмите «App»",
+  "Swipe to «App»": "Перелистните до «App»",
+  "Swipe the icons until «App» is in the middle, with «{label}» above it, then tap it.":
+    "Листайте значки, пока «App» не окажется по центру с надписью «{label}» сверху, затем нажмите на него.",
+  "Confirm the connection": "Подтвердите подключение",
+  "Ready: this app finds it": "Готово: приложение найдёт его само",
+  "Check the code and accept": "Проверьте код и подтвердите",
+  "It warns that the current devices will be disconnected: confirm to connect.":
+    "Появится предупреждение об отключении текущих устройств — подтвердите подключение.",
+  "When it shows it's ready to connect, this app finds it on its own.":
+    "Когда он покажет готовность к подключению, приложение найдёт его само.",
+  "When the app's connection request appears, check the code matches the one here and accept.":
+    "Когда появится запрос на подключение, сверьте код с указанным здесь и подтвердите.",
+  // Backend errors
+  "Device not found: {detail}": "Устройство не найдено: {detail}",
+  "Permission denied opening the device (see the USB setup).":
+    "Нет прав на открытие устройства (см. настройку USB).",
+  "Unknown setting: {detail}": "Неизвестная настройка: {detail}",
+  "Invalid value {detail} for {extra}": "Недопустимое значение {detail} для {extra}",
+  "USB error: {detail}": "Ошибка USB: {detail}",
+  "The device rejected the command (code {detail}).": "Устройство отклонило команду (код {detail}).",
+  "The device didn't acknowledge the command.": "Устройство не подтвердило команду.",
+  "Device disconnected.": "Устройство отключено.",
+  "Choose an import folder first.": "Сначала выберите папку для импорта.",
+  "An import is already running.": "Импорт уже выполняется.",
+  "Wait for the import to finish.": "Дождитесь завершения импорта.",
+  "Wait for the download to finish.": "Дождитесь завершения загрузки.",
+  "That transmitter is no longer connected.": "Этот передатчик больше не подключён.",
+  "Unexpected drive path.": "Неожиданный путь к диску.",
+  "A connection is already in progress.": "Подключение уже выполняется.",
+  "{detail} is not on a connected transmitter.": "{detail} отсутствует на подключённом передатчике.",
+  "Not imported yet.": "Ещё не импортировано.",
+  "Only {detail} of {extra} bytes could be read.": "Удалось прочитать только {detail} из {extra} байт.",
+  "The copy doesn't match the original.": "Копия не совпадает с оригиналом.",
+  "The downloaded file is incomplete.": "Загруженный файл неполный.",
+  "The connection dropped at {detail} of {extra} bytes.": "Соединение прервалось на {detail} из {extra} байт.",
+  "The transmitter reports {detail} bytes instead of {extra}.":
+    "Передатчик сообщает о {detail} байт вместо {extra}.",
+  "The transmitter answered with HTTP error {detail}.": "Передатчик вернул ошибку HTTP {detail}.",
+  "Couldn't open the control session: {detail}": "Не удалось открыть сессию управления: {detail}",
+  "The transmitter didn't start its file server.": "Передатчик не запустил файловый сервер.",
+  "Couldn't read the list of recordings: {detail}": "Не удалось прочитать список записей: {detail}",
+  "Cancelled.": "Отменено.",
+  "Auto Recording": "Автозапись",
+  "Dual-File Recording": "Запись в два файла",
+  // Diagnostic report
+  "Diagnostic report": "Диагностический отчёт",
+  "If your microphone isn't detected or something doesn't work, send this report along with a short description of the problem. It lists the DJI devices connected over USB and what they answered. Serial numbers are cut to their last four characters.":
+    "Если микрофон не определяется или что-то не работает, отправьте этот отчёт вместе с кратким описанием проблемы. В нём перечислены подключённые по USB устройства DJI и их ответы. Серийные номера обрезаны до последних четырёх символов.",
+  Refresh: "Обновить",
+  "Report a problem on GitHub": "Сообщить о проблеме на GitHub",
+  "Copy report": "Копировать отчёт",
+  "Collecting…": "Сбор данных…",
+  "Couldn't create the report: {detail}": "Не удалось создать отчёт: {detail}",
+  "Couldn't copy automatically. The text is selected: copy it by hand.":
+    "Не удалось скопировать автоматически. Текст выделен — скопируйте его вручную.",
+  "Microphone not detected? Get a diagnostic report": "Микрофон не определяется? Получить диагностический отчёт",
+};
+
+export const DICTIONARIES = { en: {}, "es-ES": es, fr, it, de, nl, ru };
 
 /** Translate an English source string, filling `{name}` placeholders. */
 export function translate(locale, key, params) {
