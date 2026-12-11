@@ -1,0 +1,2 @@
+/* Bluetooth permission prompt */
+"NSBluetoothAlwaysUsageDescription" = "DJI Mic Control 需要使用蓝牙与你的 DJI Mic 3 配对，以便实现无线连接。";

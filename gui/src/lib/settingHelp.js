@@ -276,7 +276,50 @@ Object.assign(nl, {
   "dual-file": "Bewaart de originele opname naast een tweede bestand met ruisonderdrukking en de andere bewerkingen toegepast."
 });
 
-const HELP = { en, "es-ES": es, fr, it, de, nl };
+const zh = {
+  "noise-cancel-power": "降低发射器拾取的环境背景噪声。",
+  "noise-cancel": "“基础”保留更自然的人声；“强力”可消除更多噪声，适合嘈杂环境。",
+  "noise-cancel-button":
+    "开启后，可通过发射器电源键开关降噪（在 Mic 3 上为双击）。",
+  "low-cut": "切除 100 Hz 及以下频段，以减少风声和低频轰鸣等噪声。",
+  stereo:
+    "单声道会将所有发射器混音至左右声道；立体声将 TX1 置于左声道、TX2 置于右声道；4CH 为最多 4 个发射器各分配独立音轨（仅部分电脑软件和 DJI 相机热靴转接件支持）。Mic 3 无安全音轨模式，DJI 已用 32-bit 浮点内录取而代之。",
+  "safety-track":
+    "在第二声道同步录制一条音量低 6 dB 的备份音轨，避免主音轨爆音时无干净素材可用。",
+  "clip-limiter": "限制输出电平，防止高音量声音产生削波失真。",
+  "rx-gain": "接收器输出增益。若声音过大或失真，建议优先调低此项。",
+  lossless: "发射器向接收器传输无压缩的 48 kHz / 24-bit 音频，以获得最佳音质。",
+  mute: "静音此发射器的音频，但不关机。",
+  "monitor-gain": "接收器耳机监听接口的音量。",
+  "tx-clip-control":
+    "自适应增益控制：平滑突发音量峰值以防止爆音（对应说明书中的“自动”模式）。",
+  "loudness-balance":
+    "自适应增益控制：提升较轻人声并抑制过高音量，使整体响度更均衡（对应说明书中的“动态”模式）。",
+  "auto-off-15m": "开机 15 分钟内若无发射器连接，接收器将自动关机。",
+  "tx-auto-off-15m":
+    "若发射器未连接任何设备且未在录音，15 分钟后将自动关机。",
+  "camera-power":
+    "通过 3.5 mm 音频线或相机热靴转接件连接相机时，接收器随相机同步开关机。",
+  "plug-free":
+    "接收器连接手机时，仍允许手机通过自带扬声器播放声音，而不会静音。",
+  "mic-leds": "开启或关闭发射器的状态指示灯。",
+  vibration: "发射器在开始或停止录音等操作时通过震动反馈确认。",
+  float32:
+    "发射器以 32-bit 浮点格式内录，为后期编辑保留更大动态余量。可录时长会从约 57 小时降至约 43 小时。",
+  "loop-recording":
+    "将内录音频分段保存，存储空间满时自动覆盖最早的文件。",
+  "startup-recording": "发射器开机后立即开始内录。",
+  "low-power-recording":
+    "当接收器或所连相机/手机电量偏低时，发射器自动开始内录。",
+  "rec-stop": "按下发射器电源键可开始或停止内录。",
+  record: "开始或停止此发射器的内部录音。",
+  "voice-tone": "标准、浑厚（低频更饱满）或明亮（高频更清脆）。",
+  "tx-gain": "发射器输入增益。若电平条变红，请将其调低。",
+  "auto-record": "发射器自动开始内录：开机后立即开始，或每次连接接收器时自动开始。",
+  "dual-file": "保留原声录音的同时，额外保存一份经过降噪及其他处理的音频文件。",
+};
+
+const HELP = { en, "es-ES": es, fr, it, de, nl, "zh-CN": zh };
 
 /** The ⓘ explanation for `id` in `locale`, falling back to English. */
 export function helpFor(locale, id) {

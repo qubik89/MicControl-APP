@@ -137,9 +137,9 @@ then plug the receiver into the phone's USB-C port. See [Android](#android).
   internet connections, and only if you allow them. See
   [docs/app-updates.md](docs/app-updates.md).
 - **Dark and light themes**, following the system by default.
-- **Languages**: English, Español (España), Français, Italiano, Deutsch and
-  Nederlands. The app starts in the system language and can be changed from
-  the globe button; the tray and macOS menus follow it.
+- **Languages**: English, Español (España), Français, Italiano, Deutsch,
+  Nederlands and 简体中文. The app starts in the system language and can be
+  changed from the globe button; the tray and macOS menus follow it.
 - **Menu bar / tray** shortcuts for LEDs and noise cancelling, with a
   low-battery warning.
 - **Command line tool** (`djimic`) for scripting.
