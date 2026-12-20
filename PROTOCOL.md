@@ -121,7 +121,7 @@ instead of big-endian. Example (Noise Cancel → Basic, broadcast to both TX):
 | 9      | 1   | `0x5b`   | Constant                                           |
 | 10     | 1   | `0x01`   | Constant                                           |
 | 11     | 1   | `0x02`   | Target-addressed command sub-type                   |
-| 12     | 2   | target LE| `0x0000` = receiver, `0xffff` = broadcast to TX, or `0x0001`/`0x0002` for one specific TX unit (see Voice Tone) |
+| 12     | 2   | target LE| `0x0000` = receiver, `0xffff` = broadcast to TX, or a bitmask for specific TX units: `0x0001`/`0x0002` (and `0x0004`/`0x0008` for TX3/TX4 on the Mic 3) (see Voice Tone) |
 | 14     | 2   | `0x0000` | Constant                                           |
 | 16     | 2   | cmd LE   | Command id, 16-bit **little-endian**                |
 | 18     | 1   | `0x01`   | Payload length (1)                                  |
@@ -834,7 +834,7 @@ through Bluetooth again.
 | USB id | Interface | Receivers | How the app tells them apart |
 | --- | --- | --- | --- |
 | `2ca3:4011` | 6 (bulk `0x06`/`0x86`) | DJI Mic Mini, DJI Mic Series Mobile Receiver | The Mobile RX reports the product name `DJI Mic Mini 2` for itself (identity record `0x06`, unit 0); the Mic Mini reports `DJI Mic Mini` |
-| `2ca3:4015`, `4115` | 4 alt 1 (bulk `0x01`/`0x81`) | DJI Mic 3, DJI Mic Mini 2S | "Get version" hardware name: `DM303_RX` is the Mic 3; any other answer (or an RX name containing "Mini 2S") is the Mini 2S |
+| `2ca3:4015`, `4115` | 4 alt 1 (bulk `0x01`/`0x81` on the Mic 3, `0x04`/`0x84` on the Mini 2S) | DJI Mic 3, DJI Mic Mini 2S | "Get version" hardware name: `DM303_RX` is the Mic 3, `DM203_RX` the Mini 2S; any other answer (or an RX name containing "Mini 2S") is the Mini 2S |
 
 The app opens a receiver with the model matched by USB id and switches to
 the right one as soon as the receiver identifies itself; the transport is the
@@ -880,7 +880,9 @@ Unlike the Mic 3's dual-file recording, File format picks one file per take:
 the transmitter writes either the original or the processed file, never both
 (DJI's Mic Mini 2S FAQ, "Original File and Edited File in File Format").
 
-Not tested on hardware by this project.
+The receiver and the voice tone command were tested by a contributor on real
+hardware (hardware name `DM203_RX`, firmware 30.01.06.01, bulk `0x84`/`0x04`);
+File format hasn't been.
 
 ### Not supported
 

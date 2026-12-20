@@ -676,6 +676,16 @@ mod tests {
         assert_eq!(packet::header_crc8(&[0x55, 0x16, 0x04]), 0xfc); // matches the 22-byte command header
     }
 
+    /// Reported on a Mic 3 in 4CH (issue #7): target 3 muted TX1 and TX2
+    /// together, and target 4 muted TX3.
+    #[test]
+    fn transmitters_are_addressed_by_bitmask() {
+        for (tx, target) in [(0, 0x01), (1, 0x02), (2, 0x04), (3, 0x08)] {
+            let pkt = Mic3.build_command(1, packet::Dialect::V2, "mute", "on", Some(tx)).unwrap();
+            assert_eq!(&pkt[12..14], &[target, 0x00], "TX{}", tx + 1);
+        }
+    }
+
     #[test]
     fn every_setting_builds_a_v2_command() {
         for s in Mic3.settings() {

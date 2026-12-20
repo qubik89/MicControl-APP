@@ -105,7 +105,8 @@ pub trait DeviceModel: Send + Sync {
             Dialect::V2 => {
                 let target = match setting.v2_target {
                     crate::settings::V2Target::Fixed(t) => t,
-                    crate::settings::V2Target::Tx => u16::try_from(tx?).ok()?.checked_add(1)?,
+                    // Transmitters are addressed by bitmask: 1, 2, 4, 8 for TX1–TX4.
+                    crate::settings::V2Target::Tx => 1u16.checked_shl(u32::try_from(tx?).ok()?)?,
                 };
                 Some(packet::build_v2_command(seq, target, setting.v2_command, option.wire))
             }
