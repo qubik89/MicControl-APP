@@ -27,7 +27,13 @@
         "Resources/zh-Hans.lproj/InfoPlist.strings": "./macos/zh-Hans.lproj/InfoPlist.strings",
         "Resources/ru.lproj/InfoPlist.strings": "./macos/ru.lproj/InfoPlist.strings"
       },
-      "entitlements": "./macos/entitlements.plist"
+      "entitlements": "./macos/entitlements.plist",
+      "dmg": {
+        "background": "./macos/dmg/background.tiff",
+        "windowSize": { "width": 660, "height": 452 },
+        "appPosition": { "x": 165, "y": 185 },
+        "applicationFolderPosition": { "x": 495, "y": 185 }
+      }
     }
   }
 }
