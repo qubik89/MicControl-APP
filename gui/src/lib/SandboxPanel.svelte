@@ -93,7 +93,7 @@
       const s = await navigator.mediaDevices.getUserMedia({ audio: true });
       s.getTracks().forEach((tr) => tr.stop());
     } catch {
-      error = $t("Microphone access is off. Turn it on in System Settings → Privacy & Security → Microphone.");
+      error = $t("Microphone access is off. Allow it for DJI Mic Control in the system's privacy settings, under Microphone.");
     }
     await refreshInputs();
   }
@@ -113,7 +113,10 @@
   let audioCtx = null;
   let history = [];
 
+  let starting = false;
   async function start() {
+    if (starting || recording) return; // a second click while the system asks for access
+    starting = true;
     error = null;
     stopPlayback();
     try {
@@ -137,9 +140,11 @@
       draw();
     } catch (e) {
       error = /NotAllowed|denied/i.test(String(e))
-        ? $t("Microphone access is off. Turn it on in System Settings → Privacy & Security → Microphone.")
+        ? $t("Microphone access is off. Allow it for DJI Mic Control in the system's privacy settings, under Microphone.")
         : $t("Couldn't start recording: {detail}", { detail: String(e) });
       teardown();
+    } finally {
+      starting = false;
     }
   }
 
@@ -171,7 +176,8 @@
         ctx.clearRect(0, 0, w, h);
         const step = 4;
         const bars = Math.floor(w / step);
-        const recent = history.slice(-bars);
+        history = history.slice(-bars);
+        const recent = history;
         ctx.fillStyle = red;
         recent.forEach((v, i) => {
           const bh = Math.max(2, v * h);

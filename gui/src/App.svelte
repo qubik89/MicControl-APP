@@ -14,6 +14,7 @@
   import SupportCard from "./lib/SupportCard.svelte";
   import RecordingsPanel from "./lib/RecordingsPanel.svelte";
   import SandboxPanel from "./lib/SandboxPanel.svelte";
+  import { canRecord } from "./lib/sandbox.js";
   import WirelessWizard from "./lib/WirelessWizard.svelte";
   import * as recordings from "./lib/recordings.js";
   import { rxWireless, rxDevices, connectRx, cancelRx, disconnectRx, start as startRx } from "./lib/wirelessRx.js";
@@ -385,7 +386,7 @@
     <span class="brand" data-tauri-drag-region>DJI Mic Control</span>
     <div class="drag-fill" data-tauri-drag-region></div>
     <div class="top-actions">
-      {#if !isMobile}
+      {#if !isMobile && canRecord}
         <button
           class="icon-btn"
           class:on={showSandbox}
@@ -399,6 +400,8 @@
             <path d="M8 15.2c.8-1.3 1.6-1.3 2.4 0s1.6 1.3 2.4 0 1.6-1.3 2.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
+      {/if}
+      {#if !isMobile}
         <button
           class="icon-btn rec-btn"
           class:busy={$recJob.running}

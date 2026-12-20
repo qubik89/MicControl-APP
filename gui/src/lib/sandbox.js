@@ -6,6 +6,9 @@
 // A take: { id, createdAt, durationMs, mimeType, blob, input, device, snapshot }
 // where `snapshot` is { key: [{ id, label, value }], other: [{ id, label, value }] }.
 
+/** Whether this webview can record at all (the Linux one, WebKitGTK, can't). */
+export const canRecord = !!globalThis.navigator?.mediaDevices?.getUserMedia && "MediaRecorder" in globalThis;
+
 const DB_NAME = "djimic-sandbox";
 const STORE = "takes";
 
@@ -52,7 +55,8 @@ const optionLabel = (def, value) => def?.options?.find((o) => o.value === value)
 export function snapshotSettings({ device, status, settings, values, t }) {
   const defs = Object.fromEntries((settings ?? []).map((s) => [s.id, s]));
   const txs = (status?.tx ?? []).map((tx, i) => (tx ? { tx, slot: i + 1 } : null)).filter(Boolean);
-  const perTx = (id, fmt = (v) => optionLabel(defs[id], v)) =>
+  const option = (def, value) => t(String(optionLabel(def, value) ?? ""));
+  const perTx = (id, fmt = (v) => option(defs[id], v)) =>
     txs
       .map(({ tx, slot }) => (tx.settings?.[id] != null ? `${txs.length > 1 ? `TX${slot} ` : ""}${fmt(tx.settings[id])}` : null))
       .filter(Boolean)
@@ -62,7 +66,7 @@ export function snapshotSettings({ device, status, settings, values, t }) {
   const names = txs.map(({ tx, slot }) => `${tx.product_name ?? device?.model_name ?? "TX"} (TX${slot})`);
   key.push({ id: "mic", label: t("Mic"), value: names.join(", ") || device?.model_name || "—" });
 
-  let gain = perTx("tx-gain", (v) => `${optionLabel(defs["tx-gain"], v)}`);
+  let gain = perTx("tx-gain", (v) => option(defs["tx-gain"], v));
   if (!gain && status?.gain_dial != null) gain = `${status.gain_dial > 0 ? "+" : ""}${status.gain_dial} dB`;
   key.push({ id: "gain", label: t("Gain"), value: gain || "—" });
 
@@ -72,7 +76,7 @@ export function snapshotSettings({ device, status, settings, values, t }) {
   const ncPower = values?.["noise-cancel-power"];
   const ncMode = values?.["noise-cancel"];
   let nc = "—";
-  if (ncPower != null) nc = ncPower === "on" ? `${t("On")} · ${optionLabel(defs["noise-cancel"], ncMode) ?? ""}` : t("Off");
+  if (ncPower != null) nc = ncPower === "on" ? [t("On"), option(defs["noise-cancel"], ncMode)].filter(Boolean).join(" · ") : t("Off");
   else if (status?.nc_enabled != null) nc = status.nc_enabled ? t("On") : t("Off");
   key.push({ id: "nc", label: t("Noise cancelling"), value: nc });
 
@@ -81,7 +85,7 @@ export function snapshotSettings({ device, status, settings, values, t }) {
   for (const s of settings ?? []) {
     if (skip.has(s.id)) continue;
     const v = values?.[s.id];
-    if (v != null) other.push({ id: s.id, label: t(s.label), value: optionLabel(s, v) });
+    if (v != null) other.push({ id: s.id, label: t(s.label), value: option(s, v) });
   }
   return { key, other };
 }

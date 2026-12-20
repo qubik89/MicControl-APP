@@ -2,4 +2,4 @@
 "NSBluetoothAlwaysUsageDescription" = "DJI Mic Control usa el Bluetooth para emparejarse con tu DJI Mic 3 y conectarse a él sin cable.";
 
 /* Microphone permission prompt (recording sandbox) */
-"NSMicrophoneUsageDescription" = "DJI Mic Control graba tomas de prueba en el banco de pruebas de grabación para comparar ajustes. Las tomas se quedan en este Mac.";
+"NSMicrophoneUsageDescription" = "DJI Mic Control graba tomas de prueba para comparar ajustes. Las tomas se quedan en este Mac.";

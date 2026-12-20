@@ -1,12 +1,37 @@
 {
   "schema": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-17",
   "products": {
-    "mic-3": { "name": "DJI Mic 3", "version": "03.01.00.10", "date": "2026-10-28", "update": "mimo" },
-    "mic-mini": { "name": "DJI Mic Mini", "version": "02.03.17.00", "date": "2026-04-21", "update": "mimo" },
-    "mobile-rx": { "name": "DJI Mic Series Mobile Receiver", "version": "02.03.17.00", "date": "2026-04-21", "update": "mimo" },
-    "mic-2": { "name": "DJI Mic 2", "version": "04.05.01.11", "date": "2024-08-09", "update": "file" },
-    "mic-1": { "name": "DJI Mic (2021)", "version": "02.00.72.87", "date": "2023-01-04", "update": "file" }
+    "mic-3": {
+      "name": "DJI Mic 3",
+      "version": "03.02.00.00",
+      "date": "2026-12-17",
+      "update": "mimo"
+    },
+    "mic-mini": {
+      "name": "DJI Mic Mini",
+      "version": "02.03.17.00",
+      "date": "2026-04-21",
+      "update": "mimo"
+    },
+    "mobile-rx": {
+      "name": "DJI Mic Series Mobile Receiver",
+      "version": "02.03.17.00",
+      "date": "2026-04-21",
+      "update": "mimo"
+    },
+    "mic-2": {
+      "name": "DJI Mic 2",
+      "version": "04.05.01.11",
+      "date": "2024-08-09",
+      "update": "file"
+    },
+    "mic-1": {
+      "name": "DJI Mic (2021)",
+      "version": "02.00.72.87",
+      "date": "2023-01-04",
+      "update": "file"
+    }
   },
   "receivers": {
     "dji-mic-3": "mic-3",

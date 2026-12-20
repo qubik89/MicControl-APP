@@ -1,2 +1,5 @@
 /* Bluetooth permission prompt */
 "NSBluetoothAlwaysUsageDescription" = "DJI Mic Control 需要使用蓝牙与你的 DJI Mic 3 配对，以便实现无线连接。";
+
+/* Microphone permission prompt (recording sandbox) */
+"NSMicrophoneUsageDescription" = "DJI Mic Control 在试录台中录制试音片段，方便你对比不同设置。片段仅保存在这台 Mac 上。";
