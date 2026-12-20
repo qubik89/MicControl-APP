@@ -10,6 +10,7 @@ export const LOCALES = [
   { code: "it", name: "Italiano" },
   { code: "de", name: "Deutsch" },
   { code: "nl", name: "Nederlands" },
+  { code: "zh-CN", name: "简体中文" },
 ];
 
 /** Map any BCP-47 tag (e.g. from `navigator.language`) to a supported locale. */
@@ -17,6 +18,7 @@ export function normalizeLocale(value) {
   if (!value) return null;
   const v = String(value).toLowerCase();
   if (v.startsWith("es")) return "es-ES";
+  if (v.startsWith("zh")) return "zh-CN";
   for (const code of ["fr", "it", "de", "nl", "en"]) {
     if (v === code || v.startsWith(code + "-")) return code;
   }
@@ -2308,7 +2310,515 @@ Object.assign(nl, {
   "Wait for the copy to finish.": "Wacht tot het kopiëren klaar is.",
 });
 
-export const DICTIONARIES = { en: {}, "es-ES": es, fr, it, de, nl };
+const zh = {
+  // Window & layout
+  "Toggle devices": "显示或隐藏设备列表",
+  Minimize: "最小化",
+  Restore: "还原",
+  Maximize: "最大化",
+  Close: "关闭",
+  Language: "语言",
+  // Ko-fi reminder
+  "Buy me a coffee": "请我喝杯咖啡",
+  "This app is free and will stay free. If it saves you a take, you can buy me a coffee.":
+    "本应用完全免费，并且将一直免费。如果它帮你保住了一条重要素材，欢迎请我喝杯咖啡。",
+  Later: "以后再说",
+  "Don't show again": "不再显示",
+  "A microphone is connected but not accessible — click to fix USB permissions.":
+    "已检测到麦克风但无法访问 — 点击修复 USB 权限。",
+  "Permission needed": "需要权限",
+  "A supported microphone is connected but can't be accessed.":
+    "已连接受支持的麦克风，但当前无法访问。",
+  "Show setup instructions": "查看配置说明",
+  "No device selected": "未选择设备",
+  "Choose a device from the sidebar.": "请在侧边栏选择一个设备。",
+  "No microphone connected": "未连接麦克风",
+  "Connect a supported DJI microphone over USB to get started.":
+    "通过 USB 连接受支持的 DJI 麦克风即可开始使用。",
+  Devices: "设备",
+  "No devices": "无设备",
+  Connected: "已连接",
+  "Connecting…": "正在连接…",
+  "No signal": "无信号",
+  Unknown: "未知",
+  Receiver: "接收器",
+  Serial: "序列号",
+  Firmware: "固件",
+  Environment: "环境",
+  Indoors: "室内",
+  Outdoors: "室外",
+  "No data": "无数据",
+  Protocol: "协议",
+  Gain: "增益",
+  Level: "电平",
+  "Recording left": "剩余可录时长",
+  Disconnected: "已断开",
+  Settings: "设置",
+  "Settings layout": "设置布局",
+  Compact: "紧凑",
+  List: "列表",
+  Mode: "模式",
+  // USB help (Linux)
+  "Enable USB access": "启用 USB 访问权限",
+  "A microphone is connected but this app can't access it. On Linux, USB devices need a udev rule granting your user permission.":
+    "已检测到麦克风，但应用无法访问。在 Linux 上，需要添加 udev 规则来为当前用户授予 USB 设备访问权限。",
+  Copied: "已复制",
+  "Copy rule": "复制规则",
+  "The Linux .deb and .rpm packages install this rule for you.":
+    "Linux 的 .deb 和 .rpm 安装包会自动安装此规则。",
+  // Battery
+  "Fully Charged": "已充满",
+  Good: "良好",
+  Low: "偏低",
+  "Very Low": "极低",
+  Critical: "严重不足",
+  ", charging": "，充电中",
+  "Battery: {label}{charging}. About {pct}% (level {level} of 7). The microphone only reports seven levels, so the percentage is an estimate.":
+    "电量：{label}{charging}。约 {pct}%（第 {level}/7 格）。麦克风仅上报 7 个电量挡位，因此百分比为估算值。",
+  // Lock reasons
+  "Requires protocol v2, please update your firmware": "需要 v2 协议，请更新固件",
+  'Turn on "{name}" first': "请先开启“{name}”",
+  "Turn on Noise Cancel using the button on the transmitter":
+    "请先使用发射器按键开启降噪",
+  'Switch "{name}" to Mono first': "请先将“{name}”切换为单声道",
+  "Turn off {name} first": "请先关闭“{name}”",
+  // Setting groups
+  Audio: "音频",
+  "Power & Startup": "电源与启动",
+  Device: "设备",
+  Transmitter: "发射器",
+  "Internal Recording": "内录",
+  // Setting labels
+  "Noise Cancel": "降噪",
+  "Noise Cancelling": "降噪",
+  "Toggle via TX power button": "发射器电源键开关降噪",
+  "Low Cut": "低切",
+  "Audio Channels": "声道",
+  Channels: "声道",
+  "Safety Track": "安全音轨",
+  "Clipping Control": "防爆音控制",
+  "Auto Off RX (15 min)": "接收器自动关机（15 分钟）",
+  "Auto Off TX (15 min)": "发射器自动关机（15 分钟）",
+  "RX On/Off follows Camera": "接收器随相机开关机",
+  "Plug-Free Ext. Speaker": "免拔外放",
+  "Mic LEDs": "麦克风指示灯",
+  "Voice Tone": "音色",
+  "RX Gain": "接收器增益",
+  "Lossless Audio": "无损音频",
+  "Monitoring Gain": "监听音量",
+  "Loudness Balance": "响度平衡",
+  "TX Vibration": "发射器震动",
+  "32-bit Float": "32-bit 浮点",
+  "Loop Recording": "循环录音",
+  "Record on Power-On": "开机自录",
+  "Low-Battery Auto Record": "低电量自动录音",
+  "Record via TX Button": "发射器按键录音",
+  Mute: "静音",
+  Recording: "录音中",
+  // Options
+  Off: "关",
+  On: "开",
+  Basic: "基础",
+  Strong: "强力",
+  Mono: "单声道",
+  Stereo: "立体声",
+  Standard: "标准",
+  Rich: "浑厚",
+  Bright: "明亮",
+  Stopped: "已停止",
+  // Notes
+  "Changing this reboots the receiver.": "更改此项会重启接收器。",
+  "Switching to or from 4CH reconnects the receiver's USB audio.":
+    "切换至或退出 4CH 模式会重新连接接收器的 USB 音频。",
+  // Theme, toolbar, scenes & controls
+  "Toggle theme": "切换主题",
+  "Mute all": "全部静音",
+  "Unmute all": "取消全部静音",
+  "Record all": "全部录音",
+  "Stop all": "全部停止",
+  Muted: "已静音",
+  Record: "录音",
+  REC: "录音",
+  "Output gain · dB": "输出增益 · dB",
+  Headphones: "耳机监听",
+  Lossless: "无损音频",
+  "Voice tone": "音色",
+  "Input gain": "输入增益",
+  "{h} h left": "剩余 {h} 小时",
+  Scene: "场景预设",
+  Interview: "访谈",
+  Outdoor: "户外",
+  Vlog: "Vlog",
+  Podcast: "播客",
+  "Stereo split, gentle noise reduction, rich tone": "立体声分轨、基础降噪、浑厚音色",
+  "Strong noise reduction, low cut, bright tone": "强力降噪、开启低切、明亮音色",
+  "Mono mix, even loudness, standard tone": "单声道混音、响度平衡、标准音色",
+  "Stereo, lossless, 32-bit float backup": "立体声、无损音频、32-bit 浮点内录备份",
+  "Noise cancelling": "降噪",
+  "Power & startup": "电源与启动",
+  "Internal recording": "内录",
+  "CLIPPING — LOWER INPUT GAIN": "爆音警告 — 请降低输入增益",
+  MUTED: "已静音",
+  "Connect another receiver over USB to add it here.": "通过 USB 连接其他接收器即可在此添加。",
+  "Receiver USB audio is reconnecting…": "接收器 USB 音频正在重新连接…",
+  "Receiver is rebooting to apply the change…": "接收器正在重启以应用更改…",
+  "Internal recording started on all transmitters": "已为所有发射器开始内录",
+  "{scene} scene applied · 1 change": "已应用“{scene}”场景 · 更改了 1 项",
+  "{scene} scene applied · {n} changes": "已应用“{scene}”场景 · 更改了 {n} 项",
+  "{scene} is already active": "当前已是“{scene}”场景",
+  "Power button toggles NC": "电源键开关降噪",
+  "Low cut": "低切",
+  "Clipping control": "防爆音控制",
+  "Loudness balance": "响度平衡",
+  "Safety track": "安全音轨",
+  "Auto-off receiver": "接收器自动关机",
+  "Auto-off transmitters": "发射器自动关机",
+  "Follow camera power": "随相机开关机",
+  "Plug-free ext. speaker": "免拔外放",
+  "TX vibration": "发射器震动",
+  "32-bit float": "32-bit 浮点",
+  "Loop recording": "循环录音",
+  "Record on power-on": "开机自录",
+  "Low-battery auto record": "低电量自动录音",
+  "Record via TX button": "发射器按键录音",
+  "Auto recording": "自动录音",
+  "Dual-file recording": "双文件内录",
+  "On power-on": "开机时",
+  "With receiver": "连接接收器时",
+  "Use the O/L/H switch on the receiver to change noise cancelling.":
+    "请使用接收器上的 O/L/H 开关调整降噪挡位。",
+  // Recordings panel
+  Recordings: "录音文件",
+  "Internal recordings on the transmitters connected over USB.":
+    "通过 USB 连接的发射器内的录音文件。",
+  "Import to": "导入至",
+  "Choose a folder": "选择文件夹",
+  "Change…": "更改…",
+  "Open folder": "打开文件夹",
+  "No transmitters connected": "未连接发射器",
+  "Put the transmitters in the charging case and connect the case to this computer with a USB-C cable. Each transmitter shows up as a drive.":
+    "将发射器放入充电盒，并用 USB-C 数据线将充电盒连接到电脑。每个发射器会显示为一个独立磁盘。",
+  "1 recording": "1 条录音",
+  "{n} recordings": "{n} 条录音",
+  Eject: "推出",
+  "{tx} ejected. You can unplug it.": "{tx} 已推出，可以安全拔出。",
+  Undated: "无日期",
+  "{bits}-bit": "{bits}-bit",
+  "{bits}-bit float": "{bits}-bit 浮点",
+  Processed: "处理后",
+  Original: "原声",
+  Both: "两者",
+  "Files to import": "要导入的文件",
+  New: "新录音",
+  Imported: "已导入",
+  "Select all": "全选",
+  "Select none": "取消全选",
+  "Select new": "选择新录音",
+  "Copying {file} · {i} of {n}": "正在复制 {file} · 第 {i}/{n} 个",
+  "Preparing…": "正在准备…",
+  Cancel: "取消",
+  "Import cancelled": "已取消导入",
+  "{n} failed": "{n} 个失败",
+  "1 file imported": "已导入 1 个文件",
+  "{n} files imported": "已导入 {n} 个文件",
+  "Delete 1 imported file from the transmitters": "从发射器删除 1 个已导入的文件",
+  "Delete {n} imported files from the transmitters": "从发射器删除 {n} 个已导入的文件",
+  "Click again to delete. This can't be undone.": "再次点击以确认删除，此操作无法撤销。",
+  "1 file deleted from the transmitters": "已从发射器删除 1 个文件",
+  "{n} files deleted from the transmitters": "已从发射器删除 {n} 个文件",
+  "Nothing new to import": "没有可导入的新录音",
+  "Import 1 recording": "导入 1 条录音",
+  "Import {n} recordings": "导入 {n} 条录音",
+  "1 new recording on the transmitters": "发射器上有 1 条新录音",
+  "{n} new recordings on the transmitters": "发射器上有 {n} 条新录音",
+  // Wireless transmitter download wizard
+  Link: "配对",
+  Confirm: "确认",
+  "Wi-Fi": "Wi-Fi",
+  Download: "下载",
+  Steps: "步骤",
+  "Hold 2 s": "长按 2 秒",
+  "Press once": "短按一下",
+  "Download without the case": "无需充电盒无线导出",
+  "Your computer pairs with the transmitter over Bluetooth, joins its own Wi-Fi for a moment and copies the recordings. It takes about a minute to connect.":
+    "电脑会先通过蓝牙与发射器配对，随后临时连接发射器的 Wi-Fi 热点来复制录音。整个连接过程大约需要 1 分钟。",
+  "Bluetooth and Wi-Fi on": "需开启蓝牙与 Wi-Fi",
+  "Your Wi-Fi comes back on its own when you're done; a cable connection keeps working":
+    "完成后会自动恢复你原有的 Wi-Fi 网络；有线网络连接不受影响",
+  "About 4 MB/s: a 30-minute take in about a minute":
+    "速度约 4 MB/s：30 分钟录音大约 1 分钟即可导完",
+  "Take one transmitter out of the case. It switches on by itself.":
+    "从充电盒中取出一个发射器，它会自动开机。",
+  Start: "开始",
+  "Couldn't connect": "无法连接",
+  "Try again": "重试",
+  "Hold the link button for 2 seconds": "长按对频键 2 秒",
+  "It's the lower button on the side, the one with the chain icon. The transmitter must be out of the case and on.":
+    "即侧面下方带锁链图标的按键。发射器需取出充电盒并处于开机状态。",
+  "It wasn't confirmed in time. Hold the link button for 2 seconds again.":
+    "确认超时，请再次长按对频键 2 秒。",
+  "Found {name}": "已找到 {name}",
+  "Looking for the transmitter…": "正在搜索发射器…",
+  "It buzzes twice: press the link button once": "发射器震动两下后，短按一次对频键",
+  "A short press confirms that this computer may connect.":
+    "短按一次即可确认允许此电脑连接。",
+  "Waiting for your press…": "等待你按键确认…",
+  "Connecting over Wi-Fi": "正在通过 Wi-Fi 连接",
+  "You can put the transmitter down. Keep it near the computer.":
+    "可以放下发射器，保持在电脑附近即可。",
+  Paired: "已配对",
+  "Transmitter Wi-Fi on": "发射器 Wi-Fi 已开启",
+  "Joined {ssid}": "已加入 {ssid}",
+  "Joining its Wi-Fi": "正在加入发射器 Wi-Fi",
+  "Reading the recordings": "正在读取录音列表",
+  "Bluetooth is off. Turn it on and try again.": "蓝牙未开启，请先打开蓝牙后重试。",
+  "This computer has no Bluetooth adapter.": "此电脑没有蓝牙适配器。",
+  "The transmitter refused the connection. Try again and press the link button once when it buzzes.":
+    "发射器拒绝了连接。请重试，并在震动时短按一次对频键。",
+  "Couldn't join the transmitter's Wi-Fi: {detail}": "无法加入发射器的 Wi-Fi：{detail}",
+  "Bluetooth error: {detail}. On a Mac, check that DJI Mic Control is allowed in System Settings › Privacy & Security › Bluetooth.":
+    "蓝牙错误：{detail}。在 Mac 上，请前往“系统设置 › 隐私与安全性 › 蓝牙”确认已允许 DJI Mic Control。",
+  "Disconnected. Your Wi-Fi is back to its usual network.":
+    "已断开连接，你的 Wi-Fi 已恢复为常用网络。",
+  "Internal recordings on the transmitters, over USB or over the air.":
+    "通过 USB 或无线方式查看发射器内的录音文件。",
+  "Without the case": "无线导出",
+  "No case at hand? Download without cables": "充电盒不在身边？免数据线无线导出",
+  "Over Bluetooth and the transmitter's own Wi-Fi. A guided walkthrough shows each step.":
+    "通过蓝牙和发射器自带 Wi-Fi 传输，全程提供分步引导。",
+  Disconnect: "断开连接",
+  "Joining {ssid}": "正在加入 {ssid}",
+  // Wireless receiver wizard
+  Find: "查找",
+  Ready: "就绪",
+  "Connect the receiver without a cable": "无线连接接收器",
+  "Your computer pairs with the receiver over Bluetooth and then controls it through the receiver's own Wi-Fi: settings, levels and batteries, as over USB.":
+    "电脑通过蓝牙与接收器配对后，经由接收器自带的 Wi-Fi 进行控制：参数设置、电平表与电量显示与 USB 连接一致。",
+  "While connected, this computer has no Internet over Wi-Fi; a cable connection keeps working":
+    "连接期间此电脑无法通过 Wi-Fi 上网；有线网络不受影响",
+  "It stays connected until you disconnect it or switch the receiver off":
+    "连接会一直保持，直到你手动断开或关闭接收器",
+  "Switch the receiver on and unplug it from USB and from your phone.":
+    "打开接收器电源，并拔掉 USB 线和手机连接。",
+  "Looking for the receiver": "正在搜索接收器",
+  "Keep it on and close by. If it doesn't show up, close DJI Mimo on your phone or unplug the receiver from USB.":
+    "请保持接收器开机并放在附近。若未搜到，请关闭手机上的 DJI Mimo，或拔掉接收器的 USB 线。",
+  "It wasn't accepted in time. Trying again…": "接收器端确认超时，正在重试…",
+  "Looking for the receiver…": "正在搜索接收器…",
+  "Accept on the receiver's screen": "请在接收器屏幕上点击同意",
+  "The receiver asks whether this computer may connect. Tap to accept.":
+    "接收器会询问是否允许此电脑连接，请点击同意。",
+  "Waiting for you to accept…": "等待你在接收器上确认…",
+  "Keep the receiver near the computer.": "请将接收器保持在电脑附近。",
+  "Receiver Wi-Fi on": "接收器 Wi-Fi 已开启",
+  "Opening the control session": "正在建立控制会话",
+  "The receiver refused the connection. Try again and accept on its screen.":
+    "接收器拒绝了连接。请重试并在接收器屏幕上点击同意。",
+  "Couldn't join the receiver's Wi-Fi: {detail}": "无法加入接收器的 Wi-Fi：{detail}",
+  "The Wi-Fi is already in use by another wireless connection. Disconnect it first.":
+    "Wi-Fi 正被另一项无线连接占用，请先将其断开。",
+  "Receiver connected without a cable": "接收器已无线连接",
+  "Connected without a cable, over the receiver's Wi-Fi. This computer has no Internet over Wi-Fi meanwhile.":
+    "已通过接收器 Wi-Fi 无线连接。连接期间此电脑无法通过 Wi-Fi 上网。",
+  "Connect a DJI Mic 3 without a cable": "无线连接 DJI Mic 3",
+  "Swipe down": "下拉屏幕",
+  "Switch the receiver on and unplug it from USB.": "打开接收器，并拔掉 USB 线。",
+  "Swipe down from the top of the receiver's home screen to open the control menu. If it doesn't show up here, close DJI Mimo on your phone.":
+    "从接收器主屏幕顶部下滑打开控制菜单。如果此处未搜到设备，请关闭手机上的 DJI Mimo。",
+  "The receiver shows a verification code. Check that it matches and tap to accept.":
+    "接收器上会显示验证码，核对一致后点击同意。",
+  "Verification code": "验证码",
+  "The receiver doesn't show up?": "搜不到接收器？",
+  "The transmitter doesn't show up?": "搜不到发射器？",
+  "Close DJI Mimo on your phone and bring the receiver close to the computer.":
+    "关闭手机上的 DJI Mimo，并将接收器靠近电脑。",
+  "Take it out of the case: inside the case it doesn't advertise.":
+    "将发射器从充电盒中取出：在盒内不会广播信号。",
+  "If it's connected to a phone or a camera over Bluetooth, disconnect it there first.":
+    "如果它正通过蓝牙连接手机或相机，请先在那边断开。",
+  "Hold the link button for 2 seconds again; it only advertises for a short while.":
+    "再次长按对频键 2 秒；设备只会在短时间内保持可被发现状态。",
+  "Your computer pairs with the receiver over Bluetooth and then controls it through the receiver's own Wi-Fi.":
+    "电脑通过蓝牙与接收器配对后，经由接收器自带的 Wi-Fi 对其进行控制。",
+  "In this mode the receiver disconnects the transmitters: use it to change the receiver's settings, not to record or watch levels":
+    "在此模式下接收器会断开发射器连接：仅用于修改接收器设置，无法用于录音或查看电平",
+  "Connected without a cable, over the receiver's Wi-Fi. The transmitters stay disconnected in this mode, and this computer has no Internet over Wi-Fi meanwhile.":
+    "已通过接收器 Wi-Fi 无线连接。此模式下发射器会保持断开，且电脑在此期间无法通过 Wi-Fi 上网。",
+  "Connect to App": "连接 App",
+  "Put the receiver in app connection mode": "将接收器切换至 App 连接模式",
+  "Swipe down on the receiver's home screen to open the control menu.":
+    "在接收器主屏幕下滑打开控制菜单。",
+  "Take the transmitter out of the case.": "将发射器从充电盒中取出。",
+  "Hold the link button (the lower one, with the chain icon) for 2 seconds, until the light blinks blue and green.":
+    "长按对频键（下方带锁链图标的按键）2 秒，直到指示灯蓝绿交替闪烁。",
+  "When it buzzes twice, press the link button once.":
+    "震动两下后，短按一次对频键。",
+  "After tapping «{label}», the receiver's screen should be waiting for the app.":
+    "点击“{label}”后，接收器屏幕应进入等待 App 连接状态。",
+  "If it was already connected to an app (DJI Mimo or this one), leave that screen or switch the receiver off and on, then tap «{label}» again.":
+    "若之前已连接过 App（DJI Mimo 或本应用），请退出该界面或重启接收器，然后再点击“{label}”。",
+  "Tap «App»": "点击“App”",
+  "Swipe to «App»": "滑动至“App”",
+  "Swipe the icons until «App» is in the middle, with «{label}» above it, then tap it.":
+    "滑动图标直到“App”位于中间、上方显示“{label}”，然后点击它。",
+  "Confirm the connection": "确认连接",
+  "Ready: this app finds it": "就绪：本应用会自动发现",
+  "Check the code and accept": "核对验证码并同意",
+  "It warns that the current devices will be disconnected: confirm to connect.":
+    "屏幕会提示将断开当前已连设备，确认连接即可。",
+  "When it shows it's ready to connect, this app finds it on its own.":
+    "当屏幕显示等待连接时，本应用会自动发现它。",
+  "When the app's connection request appears, check the code matches the one here and accept.":
+    "出现连接请求时，核对验证码与此处一致后点击同意。",
+  // Backend errors
+  "Device not found: {detail}": "未找到设备：{detail}",
+  "Permission denied opening the device (see the USB setup).":
+    "打开设备时权限不足（请查看 USB 权限配置）。",
+  "Unknown setting: {detail}": "未知设置项：{detail}",
+  "Invalid value {detail} for {extra}": "{extra} 的值 {detail} 无效",
+  "USB error: {detail}": "USB 错误：{detail}",
+  "The device rejected the command (code {detail}).": "设备拒绝了命令（错误码 {detail}）。",
+  "The device didn't acknowledge the command.": "设备未响应该命令。",
+  "Device disconnected.": "设备已断开连接。",
+  "Choose an import folder first.": "请先选择导入文件夹。",
+  "An import is already running.": "已有导入任务正在进行。",
+  "Wait for the import to finish.": "请等待当前导入完成。",
+  "Wait for the download to finish.": "请等待当前下载完成。",
+  "That transmitter is no longer connected.": "该发射器已断开连接。",
+  "Unexpected drive path.": "异常的磁盘路径。",
+  "A connection is already in progress.": "已有连接正在进行中。",
+  "{detail} is not on a connected transmitter.": "{detail} 不在当前已连接的发射器上。",
+  "Not imported yet.": "尚未导入。",
+  "Only {detail} of {extra} bytes could be read.": "仅读取到 {detail}/{extra} 字节。",
+  "The copy doesn't match the original.": "复制出的文件与原文件校验不一致。",
+  "The downloaded file is incomplete.": "下载的文件不完整。",
+  "The connection dropped at {detail} of {extra} bytes.": "连接在传输至 {detail}/{extra} 字节时中断。",
+  "The transmitter reports {detail} bytes instead of {extra}.":
+    "发射器上报的文件大小为 {detail} 字节，预期为 {extra} 字节。",
+  "The transmitter answered with HTTP error {detail}.": "发射器返回了 HTTP 错误 {detail}。",
+  "Couldn't open the control session: {detail}": "无法打开控制会话：{detail}",
+  "The transmitter didn't start its file server.": "发射器未能启动文件服务。",
+  "Couldn't read the list of recordings: {detail}": "无法读取录音列表：{detail}",
+  "Cancelled.": "已取消。",
+  // Multi-model setting titles
+  "Auto Recording": "自动录音",
+  "Dual-File Recording": "双文件内录",
+  // Diagnostic report
+  "Diagnostic report": "诊断报告",
+  "If your microphone isn't detected or something doesn't work, send this report along with a short description of the problem. It lists the DJI devices connected over USB and what they answered. Serial numbers are cut to their last four characters.":
+    "如果未能识别麦克风或功能异常，请附上这份报告并简述问题反馈给我们。报告会列出通过 USB 连接的 DJI 设备及其响应信息，序列号仅保留最后四位。",
+  Refresh: "刷新",
+  "Report a problem on GitHub": "在 GitHub 上反馈问题",
+  "Copy report": "复制报告",
+  "Collecting…": "正在收集…",
+  "Couldn't create the report: {detail}": "无法生成报告：{detail}",
+  "Couldn't copy automatically. The text is selected: copy it by hand.":
+    "无法自动复制，文本已选中，请手动复制。",
+  "Microphone not detected? Get a diagnostic report": "没识别到麦克风？生成诊断报告",
+  // App updates
+  "Mic Control {version} is available (you have {current}).":
+    "Mic Control {version} 已发布（当前版本 {current}）。",
+  "Update and restart": "更新并重启",
+  "Downloading Mic Control {version}…": "正在下载 Mic Control {version}…",
+  "Downloading Mic Control {version}… {percent}%": "正在下载 Mic Control {version}… {percent}%",
+  "Installing Mic Control {version}…": "正在安装 Mic Control {version}…",
+  "The update didn't work: {error}": "更新失败：{error}",
+  "Stop recording first": "请先停止录音",
+  "Check online for updates? Once a day the app downloads a short list of versions (Mic Control and DJI firmware) from {host}. Nothing about you or your microphones is sent.":
+    "是否允许联网检查更新？应用每天最多一次从 {host} 下载一份简短的版本清单（含 Mic Control 与 DJI 固件），不会上传关于你或你麦克风的任何信息。",
+  "Check online for updates to Mic Control and DJI firmware (once a day, nothing about you is sent)":
+    "联网检查 Mic Control 与 DJI 固件更新（每天一次，不发送任何个人信息）",
+  // Firmware notice & wizard
+  "{unit} · {name}: DJI firmware {latest} is available (installed: {installed}).":
+    "{unit} · {name}：DJI 固件 {latest} 可用（已安装：{installed}）。",
+  "New DJI firmware: {list}.": "发现新版 DJI 固件：{list}。",
+  "installed: {installed}": "已安装：{installed}",
+  "Update it with the DJI Mimo app.": "请使用 DJI Mimo App 进行更新。",
+  "Update…": "更新…",
+  "What's new": "更新内容",
+  "Hide until the next version": "在下个版本前隐藏",
+  "Check online for new DJI firmware? Once a day the app downloads a short list of versions from {host}. Nothing about you or your microphones is sent.":
+    "是否允许联网检查新版 DJI 固件？应用每天最多一次从 {host} 下载一份简短的版本清单，不会上传关于你或你麦克风的任何信息。",
+  "Check online": "联网检查",
+  "No, thanks": "暂不需要",
+  "Latest firmware: {version} ({date}). The receiver shows the installed version in its settings.":
+    "最新固件：{version}（{date}）。接收器设置中可查看当前已安装版本。",
+  "Check online for new DJI firmware (once a day, nothing about you is sent)":
+    "联网检查新版 DJI 固件（每天一次，不发送任何个人信息）",
+  "The unit doesn't show up as a drive?": "设备未显示为磁盘？",
+  "Use a USB-C data cable (some only charge) and switch the unit on.":
+    "请使用支持数据传输的 USB-C 数据线（部分线仅支持充电），并确保设备已开机。",
+  "If it appears in File Explorer without a drive letter, or in another app, copy the .bin to the top level of its storage by hand.":
+    "如果在文件资源管理器中未分配盘符，或显示在其他应用中，请手动将 .bin 文件复制到其存储根目录。",
+  "Show the .bin file": "显示 .bin 文件",
+  Model: "型号",
+  "Firmware file": "固件文件",
+  Drive: "磁盘",
+  Update: "更新",
+  "Update the firmware": "更新固件",
+  "Install DJI's official firmware on a DJI Mic 2 or a DJI Mic (2021). You download the file from dji.com; this app puts it on the unit and checks the copy.":
+    "为 DJI Mic 2 或 DJI Mic（2021）安装 DJI 官方固件。你从 dji.com 下载固件文件后，本应用负责将其写入设备并逐字节校验。",
+  "DJI Mic 3, DJI Mic Mini and DJI Mic Mini 2: update them with the DJI Mimo app on your phone.":
+    "DJI Mic 3、DJI Mic Mini 与 DJI Mic Mini 2：请使用手机上的 DJI Mimo App 更新。",
+  Next: "下一步",
+  Back: "上一步",
+  "Download the latest firmware from the {model} downloads page.":
+    "请从 {model} 官方下载页面获取最新固件。",
+  "Open dji.com": "打开 dji.com",
+  "If the download is a .zip, unzip it. If there's one file for the transmitter and one for the receiver, use the one for the unit you're updating.":
+    "若下载的是 .zip 压缩包，请先解压。若同时包含发射器和接收器固件，请选择对应当前要更新设备的文件。",
+  "Choose the .bin file.": "请选择 .bin 固件文件。",
+  "Choose another file": "选择其他文件",
+  "Choose the .bin file": "选择 .bin 文件",
+  "Connect the transmitter or the receiver to this computer with a USB-C cable. Take the phone adapter off the receiver first. Update one unit at a time.":
+    "用 USB-C 数据线将发射器或接收器连接到电脑。连接接收器前请先取下手机转接头，每次仅更新一台设备。",
+  "Connect the transmitter or the receiver to this computer with a USB-C cable. Update one unit at a time.":
+    "用 USB-C 数据线将发射器或接收器连接到电脑，每次仅更新一台设备。",
+  "Waiting for the unit's drive…": "正在等待识别设备磁盘…",
+  "Update this one with the DJI Mimo app.": "此设备需通过 DJI Mimo App 更新。",
+  "Already has: {files}": "已有文件：{files}",
+  "Pick the unit's drive, not a memory stick or a backup disk.":
+    "请选择设备对应的磁盘，切勿误选 U 盘或备份硬盘。",
+  "Copying and checking {file}…": "正在复制并校验 {file}…",
+  "Copy to the unit": "复制到设备",
+  "The firmware was already on the unit": "设备上已有该固件",
+  "Firmware copied and checked": "固件已复制并校验通过",
+  "The drive also has {files}. Delete it so the unit doesn't install it instead.":
+    "磁盘中还存在 {files}，请将其删除，以免设备误装旧固件。",
+  "Eject the drive.": "推出磁盘。",
+  "Eject now": "立即推出",
+  Ejected: "已推出",
+  "Unplug the unit. The update starts by itself: the status light blinks red and green.":
+    "拔下设备。更新会自动开始，状态指示灯将红绿交替闪烁。",
+  "Don't switch it off or plug it in until the light stops blinking.":
+    "指示灯停止闪烁前，请勿关机或重新插线。",
+  "To update another unit, connect it and run this again.":
+    "如需更新另一台设备，连接后重新执行即可。",
+  "Couldn't eject the drive: {detail}": "无法推出磁盘：{detail}",
+  "If the update fails, download the firmware again, restart the unit and repeat the steps.":
+    "若更新失败，请重新下载固件、重启设备并重复上述步骤。",
+  Done: "完成",
+  "Another unit": "更新另一台",
+  "Choose the .bin file downloaded from dji.com. If the download is a .zip, unzip it first.":
+    "请选择从 dji.com 下载的 .bin 文件；若是 .zip 压缩包请先解压。",
+  "Couldn't read the firmware file: {detail}": "无法读取固件文件：{detail}",
+  "That drive is no longer connected.": "该磁盘已断开连接。",
+  "This is a {model}: it's updated with the DJI Mimo app, not with a file.":
+    "这是一台 {model}：它需使用 DJI Mimo App 更新，而非固件文件。",
+  "That file is already on the unit's drive. Choose the copy you downloaded.":
+    "该文件已在设备磁盘上，请选择你刚下载到本地的副本。",
+  "The drive already has a different file called {name}. Delete it from the drive and try again.":
+    "磁盘上已存在另一个名为 {name} 的文件，请先从磁盘删除后再试。",
+  "There isn't enough free space on the drive. Free some space and try again.":
+    "磁盘剩余空间不足，请清理空间后再试。",
+  "The copy on the drive doesn't match the downloaded file. Try again, or with another cable or USB port.":
+    "写入磁盘的副本与原固件文件不一致，请重试，或更换数据线与 USB 接口。",
+  "Update the firmware of a DJI Mic 2 or DJI Mic (2021)":
+    "更新 DJI Mic 2 或 DJI Mic（2021）固件",
+  "Wait for the copy to finish.": "请等待复制完成。",
+};
+
+export const DICTIONARIES = { en: {}, "es-ES": es, fr, it, de, nl, "zh-CN": zh };
 
 /** Translate an English source string, filling `{name}` placeholders. */
 export function translate(locale, key, params) {
