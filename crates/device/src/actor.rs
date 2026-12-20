@@ -115,13 +115,41 @@ fn request_to(seq: u16, dst: u8, cmd_set: u8, cmd_id: u8, payload: &[u8]) -> Vec
     protocol::crc::append(body, Dialect::V2.crc_init(), Dialect::V2.crc_residue())
 }
 
+/// The bulk endpoints to talk on: the model's, or, when the claimed
+/// interface doesn't have them, the one bulk IN and OUT pair it does have.
+/// Receivers that share a USB id don't always share endpoint numbers: the
+/// Mic 3 uses 0x81/0x01 and the Mic Mini 2S 0x84/0x04 on the same
+/// interface 4, alternate setting 1, and which one is plugged in is only
+/// known once it answers.
+fn bulk_endpoints(model: &dyn DeviceModel, iface: &Interface) -> (u8, u8) {
+    let wanted = (model.bulk_in(), model.bulk_out());
+    let Some(desc) = iface.descriptor() else { return wanted };
+    let bulk: Vec<u8> = desc
+        .endpoints()
+        .filter(|e| e.transfer_type() == nusb::descriptors::TransferType::Bulk)
+        .map(|e| e.address())
+        .collect();
+    if bulk.contains(&wanted.0) && bulk.contains(&wanted.1) {
+        return wanted;
+    }
+    let ep_in = bulk.iter().copied().find(|a| a & 0x80 != 0);
+    let ep_out = bulk.iter().copied().find(|a| a & 0x80 == 0);
+    match (ep_in, ep_out) {
+        (Some(i), Some(o)) => (i, o),
+        _ => wanted,
+    }
+}
+
 impl Link {
     fn open(model: &'static dyn DeviceModel, transport: Transport) -> Option<Link> {
         match transport {
-            Transport::Usb(iface) => match (iface.endpoint::<Bulk, In>(model.bulk_in()), iface.endpoint::<Bulk, Out>(model.bulk_out())) {
-                (Ok(ep_in), Ok(ep_out)) => Some(Link::Usb { ep_in, ep_out }),
-                _ => None, // endpoints missing: not the interface we expected
-            },
+            Transport::Usb(iface) => {
+                let (bulk_in, bulk_out) = bulk_endpoints(model, &iface);
+                match (iface.endpoint::<Bulk, In>(bulk_in), iface.endpoint::<Bulk, Out>(bulk_out)) {
+                    (Ok(ep_in), Ok(ep_out)) => Some(Link::Usb { ep_in, ep_out }),
+                    _ => None, // endpoints missing: not the interface we expected
+                }
+            }
             Transport::Tcp(stream) => {
                 let mut reader = stream.try_clone().ok()?;
                 reader.set_read_timeout(Some(TCP_SILENCE)).ok()?;
