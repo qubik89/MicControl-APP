@@ -790,9 +790,8 @@
     font-size: 12.5px;
     font-weight: 500;
     color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /* Wrap instead of cutting: an ellipsis also hid the "changed" dot. */
+    overflow-wrap: anywhere;
   }
   .facts div:first-child {
     grid-column: 1 / -1;
