@@ -24,7 +24,8 @@
         "Resources/it.lproj/InfoPlist.strings": "./macos/it.lproj/InfoPlist.strings",
         "Resources/de.lproj/InfoPlist.strings": "./macos/de.lproj/InfoPlist.strings",
         "Resources/nl.lproj/InfoPlist.strings": "./macos/nl.lproj/InfoPlist.strings",
-        "Resources/zh-Hans.lproj/InfoPlist.strings": "./macos/zh-Hans.lproj/InfoPlist.strings"
+        "Resources/zh-Hans.lproj/InfoPlist.strings": "./macos/zh-Hans.lproj/InfoPlist.strings",
+        "Resources/ru.lproj/InfoPlist.strings": "./macos/ru.lproj/InfoPlist.strings"
       },
       "entitlements": "./macos/entitlements.plist"
     }
