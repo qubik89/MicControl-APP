@@ -44,7 +44,7 @@ localStorage.removeItem("djimic.recordings.kind");
 // What the diagnostics window shows, in the shape `DeviceManager::diagnostics`
 // writes it.
 const DIAGNOSTICS = `DJI Mic Control diagnostic report
-app 1.9.0 · macos aarch64 · 2026-11-26 10:12 UTC
+app 1.10.0 · macos aarch64 · 2026-11-26 10:12 UTC
 supported receivers on the bus: 1 · opened: 1
 
 == DJI USB devices ==
@@ -122,7 +122,7 @@ mockIPC(
       case "plugin:app|version":
         return "1.8.0";
       case "app_update_check":
-        return appMode ? { version: "1.9.0", current: "1.8.0", date: "2026-12-09", install: appMode !== "download" } : null;
+        return appMode ? { version: "1.10.0", current: "1.8.0", date: "2026-12-09", install: appMode !== "download" } : null;
       case "app_update_install":
         return fakeAppUpdate();
       case "open_app_page":
