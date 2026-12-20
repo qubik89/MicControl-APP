@@ -5,7 +5,7 @@
 // `cargo run -p protocol --example demo_settings`), the rest follows the
 // serde shapes of Snapshot, DeviceStatus and recordings::Transmitter.
 //
-//   demo.html?lang=es              language (en, es, fr, de, it, nl)
+//   demo.html?lang=es              language (en, es, fr, de, it, nl, zh-CN, ru)
 //   demo.html?lang=es&devices=0    no receiver plugged in (the start screen)
 //   demo.html?lang=es&scene=live   both transmitters recording, TX2 muted
 //   demo.html?fwdrives=0           firmware wizard: only a Mic 3 drive plugged in

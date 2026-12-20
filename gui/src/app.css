@@ -66,6 +66,56 @@
   --mono: "Geist Mono", ui-monospace, monospace;
 }
 
+/* Geist has its own narrow glyphs for full-width Chinese punctuation (，：（）。),
+   and they win over the system's Chinese font. In Chinese, use Geist for Latin
+   text only; quotes, the dash and the ellipsis also come from the Chinese font. */
+@font-face {
+  font-family: "Geist Sans Latin";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Geist Sans Latin";
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Geist Sans Latin";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Geist Mono Latin";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Geist Mono Latin";
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+@font-face {
+  font-family: "Geist Mono Latin";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-2017, U+201A-201B, U+201E-2025, U+2027-2E7F;
+}
+:root:lang(zh) {
+  --font: "Geist Sans Latin", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --mono: "Geist Mono Latin", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", monospace;
+}
+
 * {
   box-sizing: border-box;
 }
