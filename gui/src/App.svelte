@@ -13,6 +13,7 @@
   import * as firmwareCheck from "./lib/firmwareCheck.js";
   import SupportCard from "./lib/SupportCard.svelte";
   import RecordingsPanel from "./lib/RecordingsPanel.svelte";
+  import SandboxPanel from "./lib/SandboxPanel.svelte";
   import WirelessWizard from "./lib/WirelessWizard.svelte";
   import * as recordings from "./lib/recordings.js";
   import { rxWireless, rxDevices, connectRx, cancelRx, disconnectRx, start as startRx } from "./lib/wirelessRx.js";
@@ -300,6 +301,7 @@
   // ---- Transmitter recordings (desktop: transmitters mount as USB drives) ----
   const { drives: recDrives, kind: recKind, job: recJob } = recordings;
   let showRecordings = $state(false);
+  let showSandbox = $state(false);
   const newTakes = $derived(
     $recDrives.reduce((n, tx) => n + tx.takes.filter((take) => recordings.isNew(take, $recKind)).length, 0),
   );
@@ -384,6 +386,19 @@
     <div class="drag-fill" data-tauri-drag-region></div>
     <div class="top-actions">
       {#if !isMobile}
+        <button
+          class="icon-btn"
+          class:on={showSandbox}
+          onclick={() => (showSandbox = !showSandbox)}
+          aria-label={$t("Recording sandbox")}
+          aria-pressed={showSandbox}
+          title={$t("Recording sandbox")}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 3.5h5M10.3 3.5v5.3L5.2 17.6a1.9 1.9 0 0 0 1.7 2.9h10.2a1.9 1.9 0 0 0 1.7-2.9l-5.1-8.8V3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8 15.2c.8-1.3 1.6-1.3 2.4 0s1.6 1.3 2.4 0 1.6-1.3 2.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <button
           class="icon-btn rec-btn"
           class:busy={$recJob.running}
@@ -523,6 +538,16 @@
 
   {#if supportCard}
     <SupportCard onopen={openSupport} onlater={supportLater} onnever={supportNever} />
+  {/if}
+
+  {#if showSandbox}
+    <SandboxPanel
+      onclose={() => (showSandbox = false)}
+      device={selectedDevice}
+      {status}
+      settings={snap?.settings ?? []}
+      {values}
+    />
   {/if}
 
   {#if showRecordings}
@@ -689,6 +714,10 @@
     transition: background 0.15s, color 0.15s;
   }
   .icon-btn:hover {
+    background: var(--raise);
+    color: var(--text);
+  }
+  .icon-btn.on {
     background: var(--raise);
     color: var(--text);
   }

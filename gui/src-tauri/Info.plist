@@ -5,6 +5,8 @@
 <dict>
   <key>NSBluetoothAlwaysUsageDescription</key>
   <string>DJI Mic Control uses Bluetooth to pair with your DJI Mic 3 and connect to it without a cable.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>DJI Mic Control records test takes in the recording sandbox so you can compare settings. Takes stay on this Mac.</string>
   <!-- Localized in macos/<lang>.lproj/InfoPlist.strings (copied by tauri.macos.conf.json). -->
   <key>CFBundleLocalizations</key>
   <array>

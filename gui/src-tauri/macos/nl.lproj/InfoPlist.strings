@@ -1,2 +1,5 @@
 /* Bluetooth permission prompt */
 "NSBluetoothAlwaysUsageDescription" = "DJI Mic Control gebruikt Bluetooth om te koppelen met je DJI Mic 3 en er zonder kabel verbinding mee te maken.";
+
+/* Microphone permission prompt (recording sandbox) */
+"NSMicrophoneUsageDescription" = "DJI Mic Control neemt testopnames op in de opname-sandbox zodat je instellingen kunt vergelijken. De opnames blijven op deze Mac.";
