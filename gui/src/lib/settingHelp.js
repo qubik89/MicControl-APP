@@ -253,27 +253,27 @@ const nl = {
 // Settings added with multi-model support.
 Object.assign(en, {
   "auto-record": "Transmitters start internal recording on their own: as soon as they power on, or whenever they link to the receiver.",
-  "dual-file": "Keeps the original recording alongside a second file with the noise cancelling and other processing applied."
+  "file-format": "Which file internal recording keeps: the original audio, or a processed copy with voice tone, low cut, noise cancelling and adaptive gain applied (\"Edited File\" in DJI Mimo). One or the other, not both."
 });
 Object.assign(es, {
   "auto-record": "Los transmisores empiezan a grabar internamente solos: nada más encenderse o cada vez que se conectan al receptor.",
-  "dual-file": "Guarda la grabación original junto a un segundo archivo con la cancelación de ruido y el resto del procesado aplicados."
+  "file-format": "Qué archivo guarda la grabación interna: el audio original o una copia procesada con el tono de voz, el corte de graves, la cancelación de ruido y la ganancia adaptativa aplicados («Archivo editado» en DJI Mimo). Uno u otro, no ambos."
 });
 Object.assign(fr, {
   "auto-record": "Les émetteurs lancent l'enregistrement interne d'eux-mêmes : dès l'allumage, ou dès qu'ils se connectent au récepteur.",
-  "dual-file": "Conserve l'enregistrement original avec un second fichier où la réduction de bruit et les autres traitements sont appliqués."
+  "file-format": "Le fichier que garde l'enregistrement interne : l'audio original, ou une copie traitée avec le ton de voix, le filtre coupe-bas, la réduction de bruit et le gain adaptatif appliqués (« Fichier édité » dans DJI Mimo). L'un ou l'autre, pas les deux."
 });
 Object.assign(it, {
   "auto-record": "I trasmettitori avviano da soli la registrazione interna: appena accesi, oppure ogni volta che si collegano al ricevitore.",
-  "dual-file": "Mantiene la registrazione originale insieme a un secondo file con la cancellazione del rumore e le altre elaborazioni applicate."
+  "file-format": "Quale file conserva la registrazione interna: l'audio originale o una copia elaborata con tono di voce, taglio dei bassi, cancellazione del rumore e guadagno adattivo applicati («File modificato» in DJI Mimo). L'uno o l'altro, non entrambi."
 });
 Object.assign(de, {
   "auto-record": "Die Sender starten die interne Aufnahme selbst: sobald sie eingeschaltet werden oder sich mit dem Empfänger verbinden.",
-  "dual-file": "Behält die Originalaufnahme und speichert eine zweite Datei mit Rauschunterdrückung und übriger Bearbeitung."
+  "file-format": "Welche Datei die interne Aufnahme speichert: das Originalaudio oder eine bearbeitete Kopie mit Stimmklang, Trittschallfilter, Rauschunterdrückung und adaptiver Verstärkung („Bearbeitete Datei“ in DJI Mimo). Entweder oder, nicht beides."
 });
 Object.assign(nl, {
   "auto-record": "De zenders starten zelf de interne opname: zodra ze aangaan, of telkens wanneer ze verbinding maken met de ontvanger.",
-  "dual-file": "Bewaart de originele opname naast een tweede bestand met ruisonderdrukking en de andere bewerkingen toegepast."
+  "file-format": "Welk bestand de interne opname bewaart: de originele audio of een bewerkte kopie met stemtoon, laagafsnijding, ruisonderdrukking en adaptieve versterking toegepast („Bewerkt bestand” in DJI Mimo). Het een of het ander, niet allebei."
 });
 
 const HELP = { en, "es-ES": es, fr, it, de, nl };

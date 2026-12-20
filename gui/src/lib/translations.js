@@ -868,35 +868,35 @@ Object.assign(nl, {
 // Strings added with multi-model support.
 Object.assign(es, {
   "Auto recording": "Grabación automática",
-  "Dual-file recording": "Grabación en doble archivo",
+  "File format": "Formato de archivo",
   "On power-on": "Al encender",
   "With receiver": "Con el receptor",
   "Use the O/L/H switch on the receiver to change noise cancelling.": "Usa el interruptor O/L/H del receptor para cambiar la cancelación de ruido."
 });
 Object.assign(fr, {
   "Auto recording": "Enregistrement automatique",
-  "Dual-file recording": "Enregistrement double fichier",
+  "File format": "Format de fichier",
   "On power-on": "À l'allumage",
   "With receiver": "Avec le récepteur",
   "Use the O/L/H switch on the receiver to change noise cancelling.": "Utilisez le commutateur O/L/H du récepteur pour changer la réduction de bruit."
 });
 Object.assign(it, {
   "Auto recording": "Registrazione automatica",
-  "Dual-file recording": "Registrazione a doppio file",
+  "File format": "Formato file",
   "On power-on": "All'accensione",
   "With receiver": "Con il ricevitore",
   "Use the O/L/H switch on the receiver to change noise cancelling.": "Usa il selettore O/L/H del ricevitore per cambiare la cancellazione del rumore."
 });
 Object.assign(de, {
   "Auto recording": "Automatische Aufnahme",
-  "Dual-file recording": "Aufnahme in zwei Dateien",
+  "File format": "Dateiformat",
   "On power-on": "Beim Einschalten",
   "With receiver": "Mit dem Empfänger",
   "Use the O/L/H switch on the receiver to change noise cancelling.": "Ändere die Rauschunterdrückung mit dem O/L/H-Schalter am Empfänger."
 });
 Object.assign(nl, {
   "Auto recording": "Automatisch opnemen",
-  "Dual-file recording": "Opname in twee bestanden",
+  "File format": "Bestandsformaat",
   "On power-on": "Bij aanzetten",
   "With receiver": "Met de ontvanger",
   "Use the O/L/H switch on the receiver to change noise cancelling.": "Gebruik de O/L/H-schakelaar op de ontvanger om de ruisonderdrukking te wijzigen."
@@ -1743,7 +1743,7 @@ Object.assign(es, {
   "Couldn't read the list of recordings: {detail}": "No se pudo leer la lista de grabaciones: {detail}",
   "Cancelled.": "Cancelado.",
   "Auto Recording": "Grabación automática",
-  "Dual-File Recording": "Grabación en dos archivos",
+  "File Format": "Formato de archivo",
 });
 Object.assign(fr, {
   "Device not found: {detail}": "Appareil introuvable : {detail}",
@@ -1774,7 +1774,7 @@ Object.assign(fr, {
   "Couldn't read the list of recordings: {detail}": "Impossible de lire la liste des enregistrements : {detail}",
   "Cancelled.": "Annulé.",
   "Auto Recording": "Enregistrement automatique",
-  "Dual-File Recording": "Enregistrement en deux fichiers",
+  "File Format": "Format de fichier",
 });
 Object.assign(it, {
   "Device not found: {detail}": "Dispositivo non trovato: {detail}",
@@ -1805,7 +1805,7 @@ Object.assign(it, {
   "Couldn't read the list of recordings: {detail}": "Impossibile leggere l'elenco delle registrazioni: {detail}",
   "Cancelled.": "Annullato.",
   "Auto Recording": "Registrazione automatica",
-  "Dual-File Recording": "Registrazione a doppio file",
+  "File Format": "Formato file",
 });
 Object.assign(de, {
   "Device not found: {detail}": "Gerät nicht gefunden: {detail}",
@@ -1836,7 +1836,7 @@ Object.assign(de, {
   "Couldn't read the list of recordings: {detail}": "Die Liste der Aufnahmen konnte nicht gelesen werden: {detail}",
   "Cancelled.": "Abgebrochen.",
   "Auto Recording": "Automatische Aufnahme",
-  "Dual-File Recording": "Aufnahme in zwei Dateien",
+  "File Format": "Dateiformat",
 });
 Object.assign(nl, {
   "Device not found: {detail}": "Apparaat niet gevonden: {detail}",
@@ -1867,7 +1867,7 @@ Object.assign(nl, {
   "Couldn't read the list of recordings: {detail}": "Kan de lijst met opnamen niet lezen: {detail}",
   "Cancelled.": "Geannuleerd.",
   "Auto Recording": "Automatisch opnemen",
-  "Dual-File Recording": "Opname in twee bestanden",
+  "File Format": "Bestandsformaat",
 });
 
 // Diagnostic report

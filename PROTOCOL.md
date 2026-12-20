@@ -873,8 +873,12 @@ Differences in settings:
 | --- | --- | --- | --- |
 | Safety Track | `0x0021` | `0x00` off, `0x01` on | header offset 48 bit `0x40` |
 | Automatic recording | `0x003e` | `0x00` off, `0x01` on power-on, `0x02` with the receiver | first TX slot `+31` bits `0x10` / `0x20` |
-| Dual-file recording | `0x003d` | `0x00` off, `0x02` on | first TX slot `+31` bit `0x80` |
+| File format | `0x003d` | `0x00` original (`_orig`), `0x02` processed (`_edit`, "Edited File" in DJI Mimo) | first TX slot `+31` bit `0x80` |
 | Low-battery auto record | `0x002b` | as on the Mic 3 | `+11` bit `0x10` |
+
+Unlike the Mic 3's dual-file recording, File format picks one file per take:
+the transmitter writes either the original or the processed file, never both
+(DJI's Mic Mini 2S FAQ, "Original File and Edited File in File Format").
 
 Not tested on hardware by this project.
 

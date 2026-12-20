@@ -154,7 +154,7 @@ shows only the controls that receiver and each connected transmitter support.
 | **DJI Mic 3** | `2ca3:4015` (`4115` in 4-channel mode) | Full control, **tested** with firmware 03.01.00.10 and two transmitters |
 | **DJI Mic Mini** | `2ca3:4011` | Supported by the original project (v1 and v2 firmware) |
 | **DJI Mic Series Mobile Receiver** | `2ca3:4011` | Receiver gain, headphone volume, read-only noise cancelling (set with its O/L/H switch). Based on hardware-tested work by others; not tested here |
-| **DJI Mic Mini 2S** | `2ca3:4015` / `4115` | Same protocol as the Mic 3, plus Safety Track, automatic recording modes and dual-file recording. Based on [dji-mic-mo](https://github.com/usokawa/dji-mic-mo) and [lavboard](https://github.com/kroqdotdev/lavboard); not tested here |
+| **DJI Mic Mini 2S** | `2ca3:4015` / `4115` | Same protocol as the Mic 3, plus Safety Track, automatic recording modes and the recording file format (original or processed). Based on [dji-mic-mo](https://github.com/usokawa/dji-mic-mo) and [lavboard](https://github.com/kroqdotdev/lavboard); not tested here |
 
 | Transmitter | What you can control from the app |
 | --- | --- |

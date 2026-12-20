@@ -22,7 +22,8 @@ use crate::wav::{self, WavInfo};
 pub enum FileKind {
     /// `_orig`: the unprocessed track.
     Original,
-    /// `_edit`: the noise-reduced copy written with dual-file recording.
+    /// `_edit`: the processed copy (Mic 3 dual-file recording, or the Mic
+    /// Mini 2S's File format set to processed, where it's the only file).
     Processed,
     /// A WAV whose name doesn't follow the pattern.
     Other,
@@ -40,7 +41,8 @@ pub struct RecordingFile {
 }
 
 /// One recording: the original file plus, with dual-file recording, the
-/// processed copy taken at the same time.
+/// processed copy taken at the same time. Either file may be missing (a Mic
+/// Mini 2S writes just one of them).
 #[derive(Debug, Clone, Serialize)]
 pub struct Take {
     /// File name without the `_orig`/`_edit` suffix and extension.
