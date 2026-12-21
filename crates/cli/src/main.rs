@@ -10,8 +10,14 @@ use clap::{Parser, Subcommand};
 use device::{DeviceManager, DeviceStatus};
 use device::protocol::{TxInfo, MAX_TX};
 
-/// How long to wait for a device to appear and send its first heartbeat.
-const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
+/// How long to wait for a device to appear and send its first full status.
+/// Generous on purpose: right after some changes (a Mini 2S's File format,
+/// for one) the receiver takes a few seconds to report its settings again.
+const CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
+
+/// How long `get` waits for the setting asked for. The first status can
+/// arrive before the transmitter block that carries some settings.
+const SETTING_TIMEOUT: Duration = Duration::from_secs(4);
 
 #[derive(Parser)]
 #[command(name = "djimic", about = "Control DJI wireless microphones.", version)]
@@ -105,7 +111,7 @@ fn main() -> Result<()> {
         }
         Command::Get { setting, tx } => {
             let id = resolve(&mgr, cli.device.as_deref())?;
-            let status = wait_connected(&mgr, &id)?;
+            let status = wait_setting(&mgr, &id, wait_connected(&mgr, &id)?, &setting, tx);
             get(&status, &setting, tx, cli.json)
         }
         Command::Set { setting, value, tx } => {
@@ -220,6 +226,27 @@ fn wait_connected(mgr: &DeviceManager, id: &str) -> Result<DeviceStatus> {
         }
         std::thread::sleep(Duration::from_millis(50));
     }
+}
+
+/// Keep polling until `status` carries `setting`, or give up after
+/// [`SETTING_TIMEOUT`] and let `get` report it as unknown.
+fn wait_setting(mgr: &DeviceManager, id: &str, mut status: DeviceStatus, setting: &str, tx: Option<usize>) -> DeviceStatus {
+    let has = |s: &DeviceStatus| match tx {
+        Some(slot) => slot_index(slot).is_ok_and(|i| tx_setting_value(s.tx[i].as_ref(), setting).is_some()),
+        None => s.settings.contains_key(setting),
+    };
+    // A setting this model doesn't have will never arrive: fail at once.
+    if !mgr.settings(id).is_ok_and(|all| all.iter().any(|d| d.id == setting)) {
+        return status;
+    }
+    let deadline = Instant::now() + SETTING_TIMEOUT;
+    while !has(&status) && Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(50));
+        if let Ok(s) = mgr.status(id) {
+            status = s;
+        }
+    }
+    status
 }
 
 /// Serial numbers and firmware versions arrive in their own pushes, sometimes
