@@ -1,0 +1,71 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The diagnostic report below usually tells us more than anything else, so please include it if you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Microphone
+      multiple: true
+      options:
+        - DJI Mic 3
+        - DJI Mic Mini
+        - DJI Mic Mini 2
+        - DJI Mic Mini 2S
+        - DJI Mic Series Mobile Receiver
+        - DJI Mic 2
+        - DJI Mic (2021)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Mic Control?
+      options:
+        - macOS .dmg
+        - Homebrew
+        - Windows installer (setup.exe)
+        - Windows portable .exe
+        - Linux AppImage
+        - Linux .deb
+        - Linux .rpm
+        - Built from source
+  - type: input
+    id: version
+    attributes:
+      label: Mic Control version
+      description: It's at the top of the diagnostic report.
+      placeholder: e.g. 1.10.2
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: In Mic Control, click the **?** button in the top bar (or "Microphone not detected? Get a diagnostic report" on the start screen), then **Copy report** and paste it here. It has no personal data, only device and app details.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, firmware versions, or whether it worked in an earlier version.

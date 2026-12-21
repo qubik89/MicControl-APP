@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/qubik89/MicControl-APP/discussions/categories/q-a
+    about: Setup, settings, or whether your model works. Answers stay public for the next person.
+  - name: Setup and troubleshooting guides
+    url: https://miccontrol.app/en/guides/
+    about: Step-by-step guides for macOS, Windows and Linux, in eight languages.

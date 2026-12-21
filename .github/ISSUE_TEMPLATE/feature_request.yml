@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest something Mic Control should do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe what you're trying to achieve rather than a specific solution. For example, "I record podcasts and want to see both levels while I edit".
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Microphone
+      multiple: true
+      options:
+        - DJI Mic 3
+        - DJI Mic Mini
+        - DJI Mic Mini 2
+        - DJI Mic Mini 2S
+        - DJI Mic Series Mobile Receiver
+        - DJI Mic 2
+        - DJI Mic (2021)
+        - Not specific to one model
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: How you work around it today, screenshots, or how other apps do it.
