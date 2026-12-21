@@ -184,6 +184,12 @@ Not yet implemented: timecode, monitor source selection, formatting the
 transmitters' storage, and changing the Mic 3's indoor/outdoor environment
 (it's shown, but has to be changed on the receiver).
 
+**Help with hardware.** The only DJI mic I own is a Mic 3; the other models
+are tested by contributors. If you have a DJI Mic (2021), Mic 2, Mic Mini,
+Mini 2, Mini 2S or Mobile Receiver to lend, sell or donate, see
+[this discussion](https://github.com/qubik89/MicControl-APP/discussions/11), or chip in to the
+[Ko-fi goal](https://ko-fi.com/qubik) that buys them second-hand.
+
 Untested combinations only send commands that other projects have confirmed
 on real hardware, and the device's answer is checked: a rejected setting
 shows an error instead of failing silently.
