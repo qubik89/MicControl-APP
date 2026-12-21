@@ -12,6 +12,14 @@ Based on [ShadowBitBasher/DJI-Mic-Control](https://github.com/ShadowBitBasher/DJ
 now developed independently, adding **DJI Mic 3** support, a redesigned
 interface and six languages.
 
+> [!IMPORTANT]
+> **Help wanted: DJI mics to test with.** The only DJI mic I own is a Mic 3,
+> so every other model depends on contributors' kits. If you have a DJI Mic
+> (2021), Mic 2, Mic Mini, Mini 2, Mini 2S or Mobile Receiver to **lend, sell
+> or donate**, see [discussion #11](https://github.com/qubik89/MicControl-APP/discussions/11), or chip in to
+> the [Ko-fi goal](https://ko-fi.com/qubik) that buys them second-hand.
+> [More below](#help-with-hardware).
+
 ![DJI Mic Control — dark theme](docs/screenshots/main-dark.png)
 
 <table>
@@ -184,18 +192,38 @@ Not yet implemented: timecode, monitor source selection, formatting the
 transmitters' storage, and changing the Mic 3's indoor/outdoor environment
 (it's shown, but has to be changed on the receiver).
 
-**Help with hardware.** The only DJI mic I own is a Mic 3; the other models
-are tested by contributors. If you have a DJI Mic (2021), Mic 2, Mic Mini,
-Mini 2, Mini 2S or Mobile Receiver to lend, sell or donate, see
-[this discussion](https://github.com/qubik89/MicControl-APP/discussions/11), or chip in to the
-[Ko-fi goal](https://ko-fi.com/qubik) that buys them second-hand.
-
 Untested combinations only send commands that other projects have confirmed
 on real hardware, and the device's answer is checked: a rejected setting
 shows an error instead of failing silently.
 
 Battery percentages are estimates: the microphones only report seven battery
 levels. Level-meter dB values are approximate too.
+
+## Help with hardware
+
+Every model I can test on my own desk gets fixes and new features faster,
+without waiting for someone else's free time. This is what I have and what
+I'm looking for (a receiver and one transmitter of each is enough):
+
+| Model | On my desk |
+| --- | --- |
+| DJI Mic 3 | Yes |
+| DJI Mic (2021) | Wanted |
+| DJI Mic 2 | Wanted |
+| DJI Mic Mini | Wanted |
+| DJI Mic Mini 2 | Wanted |
+| DJI Mic Mini 2S | Wanted |
+| DJI Mic Series Mobile Receiver | Wanted |
+
+How you can help:
+
+- **Lend, sell or donate a unit**, scratches and worn batteries included:
+  comment on [discussion #11](https://github.com/qubik89/MicControl-APP/discussions/11) (don't post your address
+  there; we'll sort out the details privately). Loans go back when I'm done.
+- **Chip in** to the [Ko-fi goal](https://ko-fi.com/qubik) that buys them
+  second-hand. Every unit that arrives is announced there.
+- **Own one of them?** A [diagnostic report](#supported-devices) from the app
+  still helps a lot.
 
 ## Command line
 
