@@ -15,6 +15,7 @@
   import RecordingsPanel from "./lib/RecordingsPanel.svelte";
   import SandboxPanel from "./lib/SandboxPanel.svelte";
   import { canRecord } from "./lib/sandbox.js";
+  import { dismiss } from "./lib/dismiss.js";
   import WirelessWizard from "./lib/WirelessWizard.svelte";
   import * as recordings from "./lib/recordings.js";
   import { rxWireless, rxDevices, connectRx, cancelRx, disconnectRx, start as startRx } from "./lib/wirelessRx.js";
@@ -558,7 +559,7 @@
   {/if}
 
   {#if showRxWizard}
-    <div class="rx-overlay" onclick={closeRxWizard} role="presentation">
+    <div class="rx-overlay" use:dismiss={closeRxWizard} role="presentation">
       <!-- svelte-ignore a11y_click_events_have_key_events -->
       <div class="rx-sheet" onclick={(e) => e.stopPropagation()} role="dialog" tabindex="-1" aria-modal="true" aria-label={$t("Connect the receiver without a cable")}>
         <button class="rx-x" onclick={closeRxWizard} aria-label={$t("Close")}>

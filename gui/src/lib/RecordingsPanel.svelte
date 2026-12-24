@@ -5,6 +5,7 @@
   import { untrack } from "svelte";
   import { SvelteSet } from "svelte/reactivity";
   import { t, tError, locale } from "./i18n.js";
+  import { dismiss } from "./dismiss.js";
   import Segmented from "./ui/Segmented.svelte";
   import WirelessWizard from "./WirelessWizard.svelte";
   import {
@@ -177,7 +178,7 @@
 
 <svelte:window onkeydown={onkey} />
 
-<div class="overlay" onclick={onclose} role="presentation">
+<div class="overlay" use:dismiss={onclose} role="presentation">
   <!-- Escape closes it (window handler); the click only stops the overlay closing it. -->
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div class="sheet" onclick={(e) => e.stopPropagation()} role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="rec-title">

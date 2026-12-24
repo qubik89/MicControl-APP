@@ -6,6 +6,7 @@
   import { onMount } from "svelte";
   import { listen } from "@tauri-apps/api/event";
   import { t, tError } from "./i18n.js";
+  import { dismiss } from "./dismiss.js";
   import { table, latestOf } from "./firmwareCheck.js";
   import { openFirmwarePage, firmwareDrives, firmwarePickFile, firmwareInstall, firmwareEject, firmwareReveal } from "./api.js";
 
@@ -148,7 +149,7 @@
 
 <svelte:window {onkeydown} />
 
-<div class="overlay" onclick={close} role="presentation">
+<div class="overlay" use:dismiss={close} role="presentation">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div class="modal" onclick={(e) => e.stopPropagation()} role="dialog" tabindex="-1" aria-modal="true" aria-label={$t("Update the firmware")}>
     <header>

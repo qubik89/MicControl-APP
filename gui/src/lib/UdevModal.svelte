@@ -1,5 +1,6 @@
 <script>
   import { t } from "./i18n.js";
+  import { dismiss } from "./dismiss.js";
   let { help, onclose } = $props();
   let copied = $state(false);
 
@@ -14,7 +15,7 @@
   }
 </script>
 
-<div class="overlay" onclick={onclose} role="presentation">
+<div class="overlay" use:dismiss={onclose} role="presentation">
   <div class="modal" onclick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
     <header>
       <h2>{$t("Enable USB access")}</h2>

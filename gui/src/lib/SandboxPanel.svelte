@@ -4,6 +4,7 @@
   // the microphone's own recording; takes stay on this machine (sandbox.js).
   import { onDestroy } from "svelte";
   import { t, locale } from "./i18n.js";
+  import { dismiss } from "./dismiss.js";
   import { listTakes, saveTake, deleteTake, deleteAllTakes, snapshotSettings } from "./sandbox.js";
 
   let { onclose, device = null, status = null, settings = [], values = {} } = $props();
@@ -289,7 +290,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class="scrim" onclick={() => !recording && onclose?.()} role="presentation"></div>
+<div class="scrim" use:dismiss={() => !recording && onclose?.()} role="presentation"></div>
 
 <aside class="drawer" aria-label={$t("Recording sandbox")}>
   <header>

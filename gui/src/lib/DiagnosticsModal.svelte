@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { t, tError } from "./i18n.js";
   import { diagnostics, openIssues } from "./api.js";
+  import { dismiss } from "./dismiss.js";
   import { online, setOnline } from "./firmwareCheck.js";
   let { onclose, onfirmware = null, desktop = false } = $props();
 
@@ -66,7 +67,7 @@
 
 <svelte:window {onkeydown} />
 
-<div class="overlay" onclick={onclose} role="presentation">
+<div class="overlay" use:dismiss={onclose} role="presentation">
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div class="modal" onclick={(e) => e.stopPropagation()} role="dialog" tabindex="-1" aria-modal="true" aria-label={$t("Diagnostic report")}>
     <header>
