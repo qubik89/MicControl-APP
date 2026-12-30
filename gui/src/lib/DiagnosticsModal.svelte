@@ -119,6 +119,8 @@
     inset: 0;
     background: rgba(8, 10, 14, 0.5);
     display: grid;
+    /* minmax(0, …): the report's long lines must scroll, not widen the window. */
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: 24px;
     z-index: 50;
